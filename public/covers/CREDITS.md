@@ -47,7 +47,10 @@
 | 文件 | 内容 | 来源 |
 | --- | --- | --- |
 | `cx-songjin.webp` | 苏州宋锦与桃花坞梨木雕版案头。Commons 上未找到可用的宋锦实拍，故以本作插画 `gs-songjin` 作示意；该文件与 `src/assets/art/gs-songjin.webp` 字节一致，风物笺内标注「程序化青绿工笔代码渲染（非实拍）」 | 本作插画（MiniMax-M4 纯代码渲染，源码 `scripts/art-renderer/scenes/gs-songjin.js`） |
+| `cx-taizhouxuepai.webp` | 泰州安定书院与线装书案。Commons 上未检索到安定书院、崇儒祠或泰州学派题材的合规实拍/公版图，故以本作插画 `tz-academy` 作示意；该文件与 `src/assets/art/tz-academy.webp` 字节一致，风物笺内标注「程序化青绿工笔代码渲染（非实拍）」 | 本作插画（MiniMax-M4 纯代码渲染，源码 `scripts/art-renderer/scenes/tz-academy.js`） |
 | `cx-gold.webp` | 金箔锻制案头。Commons 上未找到可用的南京金箔实拍，故以本作插画 `jl-gold` 作示意；该文件与 `src/assets/art/jl-gold.webp` 字节一致，风物笺内标注「程序化青绿工笔代码渲染（非实拍）」 | 本作插画（MiniMax-M4 纯代码渲染，源码 `scripts/art-renderer/scenes/jl-gold.js`） |
+
+淮扬文脉篇（第六至十章）另有 16 张 2880×1620 程序化插画（yz- / tz- / nt- / yc- / ha- 五个前缀），同为 MiniMax-M4 纯代码渲染，源码分别位于 `scripts/art-renderer/scenes/<slug>.js`，清单见 `scripts/_art_jobs.json`。
 
 故事叙事插画 `src/assets/art/jl-*.webp` 共 6 张（jl-studio、jl-loom、jl-wall、jl-qinhuai、jl-gold、jl-note），同为 MiniMax-M4 纯代码渲染，源码分别位于 `scripts/art-renderer/scenes/<slug>.js`，清单见 `scripts/_art_jobs.json`。
 
@@ -65,3 +68,60 @@
 | `sfx-page-1.mp3` | 翻书声（真实翻书录音，0.35 秒，160Hz 高通去闷、6.2kHz 低通去尖，首尾平滑包络，峰值 -6dBFS） | planish（pdsounds.org）· 公有领域 · https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg |
 | `sfx-page-2.mp3` | 翻书声（真实翻书录音，取自 6.99 秒处的单页翻动，0.39 秒，处理同 `sfx-page-1.mp3`） | stephan（pdsounds.org）· 公有领域 · https://commons.wikimedia.org/wiki/File:Book_paper_pages_assorted.ogg |
 | `sfx-click.mp3` | 点击声（红木轻叩 / 青玉落案：420Hz + 980Hz 模态衰减 + 极轻带通噪声瞬态，0.11 秒） | 本作原创：MiniMax-M4 用 numpy + scipy 物理声学建模合成（`scripts/build-audio.py`），未使用任何录音或生成式模型 |
+
+## 第六章《广陵漆香》（扬州）新增
+
+| 文件 | 内容 | 作者 | 许可 | 文件页 |
+| --- | --- | --- | --- | --- |
+| `ch06.jpg` | 扬州瘦西湖五亭桥与白塔（自小金山钓鱼台望，第六章章封） | Tiger@西北 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:%E7%98%A6%E8%A5%BF%E6%B9%96_-_%E4%BA%94%E4%BA%AD%E6%A1%A5%E3%80%81%E7%99%BD%E5%A1%94_-_panoramio.jpg |
+| `cx-shouxihu.jpg` | 扬州瘦西湖（自五亭桥东望小金山钓鱼台与凫庄，与章封不同角度） | 江上清风1961 | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:%E6%89%AC%E5%B7%9E%E7%98%A6%E8%A5%BF%E6%B9%96,_2009-01-28_03.jpg |
+| `cx-diaoban.jpg` | 扬州中国雕版印刷博物馆藏清代扬州书坊雕版 | Vmenkov | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Yangzhou_Museum_-_woodblock_for_printing_-_CIMG2878.JPG |
+| `cx-lacquer.jpg` | 扬州漆器（点螺）实拍 | Gisling | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Yangzhou_lacquer.JPG |
+| `cx-huaiyang.jpg` | 扬州富春茶社点心（三丁包、千层油糕、翡翠烧卖） | Gisling | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Fu_Chun_Tea_House_buns.JPG |
+| `cx-pinghua.jpg` | 扬州评话《皮五辣子》演出（扬州市曲艺研究所 倪真扬） | Augoustoshai | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E7%9A%AE%E4%BA%94%E8%BE%A3%E5%AD%90140428.jpg |
+
+第六章 BGM：
+
+| 文件 | 内容 | 素材来源与许可 |
+| --- | --- | --- |
+| `ch06.mp3` | 第六章《广陵漆香》BGM：传统器乐《连环扣》节选（立体声 160kbps / 44.1kHz，`loudnorm=I=-22:TP=-2:LRA=9` 两遍线性标准化，首尾各 2.5 秒淡入淡出可循环；40Hz 高通 + 8.5kHz 低通柔化，未改动旋律与演奏） | 作曲：严老烈 · 录音：David290 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:%E8%BF%9E%E7%8E%AF%E6%89%A3.ogg |
+
+## 第七章《海陵千垛》（泰州）新增
+
+| 文件 | 内容 | 作者 | 许可 | 文件页 |
+| --- | --- | --- | --- | --- |
+| `ch07.jpg` | 江苏泰州兴化垛田保护区（第七章章封） | 王淞 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E6%B1%9F%E8%8B%8F%E5%85%B4%E5%8C%96%E5%9E%9B%E7%94%B0%E4%BF%9D%E6%8A%A4%E5%8C%BA_01.jpg |
+| `cx-lixiahe.jpg` | 兴化垛田（全球重要农业文化遗产、江苏省文物保护单位） | Jsxhwzq | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:%E5%85%B4%E5%8C%96%E5%9E%9B%E7%94%B0.jpg |
+| `cx-huichuan.jpg` | 溱潼会船（2025 年 4 月 6 日文艺表演） | Antolavoasio | CC0 | https://commons.wikimedia.org/wiki/File:Qintong_Boat_Festival_20250406_10.jpg |
+
+风物笺「泰州学派」原无可用实拍：Commons 上未检索到安定书院、崇儒祠或泰州学派相关题材的合规实拍/公版图，现以本作程序化插画 `tz-academy`（`cx-taizhouxuepai.webp`）作示意，登记见上「程序化代码渲染画作」一节。
+
+## 第八章《崇川蓝印》（南通）新增
+
+| 文件 | 内容 | 作者 | 许可 | 文件页 |
+| --- | --- | --- | --- | --- |
+| `ch08.jpg` | 南通博物苑历史建筑（第八章章封） | Peter Potrowl | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Nantong_Museum_-_historical_building_1.jpg |
+| `cx-lanyin.jpg` | 蓝印花布折枝花卉纹包头布（浙江博物馆藏；非南通作坊实拍，Commons 上未检索到南通蓝印花布的合规实拍，如实标注） | 三猎 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E8%93%9D%E5%8D%B0%E8%8A%B1%E5%B8%83%E6%8A%98%E6%9E%9D%E8%8A%B1%E5%8D%89%E7%BA%B9%E5%8C%85%E5%A4%B4%E5%B8%83.jpg |
+| `cx-banyao.jpg` | 南通博物苑藏南通板鹞（文件页说明确认为板鹞） | 猫猫的日记本 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:A_Kite_in_Nantong_Museum_2013-01.JPG |
+| `cx-zhangjian.jpg` | 1914 年南通县博物苑图（民国甲寅年测） | 猫猫的日记本 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Map_of_Nantong_Museum_in_1914.JPG |
+
+第七、八章 BGM 复用已构建曲目，未新编码音频：第七章 `ch04.mp3`（广东音乐《雨打芭蕉》高胡独奏）、第八章 `ch01.mp3`（古琴《醉渔唱晚》），素材与许可见上表。
+
+> 本批新增图片均经 Wikimedia Commons API 核验许可；CC BY-SA 图（`ch07.jpg`、`cx-lixiahe.jpg`、`cx-lanyin.jpg`、`cx-banyao.jpg`、`cx-zhangjian.jpg`）与 CC BY 图（`ch08.jpg`）在原图基础上仅缩放为 ≤1920 宽，未作其他改动；`cx-huichuan.jpg` 为 CC0。再分发请沿用相同许可并保留署名。
+
+## 第九章《瓢城鹤影》（盐城）与第十章《淮阴漕影》（淮安）新增
+
+| 文件 | 内容 | 作者 | 许可 | 文件页 |
+| --- | --- | --- | --- | --- |
+| `ch09.jpg` | 江苏盐城射阳县黄沙港河入海口前段（黄海滩涂湿地，第九章章封） | WPTO | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:射阳县黄沙港河入海口前段.jpg |
+| `cx-wetlands.jpg` | 江苏盐城射阳县黄沙港湿地一角（中国黄（渤）海候鸟栖息地所在区域） | WPTO | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:射阳县黄沙港湿地一瞥.jpg |
+| `cx-crane.jpg` | 丹顶鹤实拍（齐齐哈尔扎龙；Commons 上未检索到盐城丹顶鹤的合规实拍，如实标注为非盐城本地拍摄） | KongFu Wang | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Grus_japonensis_Qiqihar.jpg |
+| `cx-huaiyan.jpg` | 清代江苏盐运河道图（大英图书馆藏，佚名绘；原文件为 PNG，此处仅缩放至 ≤1920 宽并转为 JPEG） | 佚名 | 公有领域 | https://commons.wikimedia.org/wiki/File:BL_Add_16359_(L)_Map_of_the_Salt-transport_Canals_in_Jiangsu_Province.png |
+| `ch10.jpg` | 淮安河下古镇夜景（第十章章封） | Whisper of the heart | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:河下古镇夜景.jpg |
+| `cx-caoyun.jpg` | 淮安总督漕运公署遗址（全国重点文物保护单位） | Acot一杯茶 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:总督漕运公署遗址.jpg |
+| `cx-qingkou.jpg` | 洪泽湖（淮安）实拍；Commons 上未检索到清口枢纽或洪泽湖大堤本身的合规实拍，故以洪泽湖实拍示意并如实标注 | Huyushao520 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:洪泽湖.jpg |
+| `cx-huaiyang-ha.jpg` | 平桥豆腐（淮安名菜） | Fumikas Sagisavas | CC0 | https://commons.wikimedia.org/wiki/File:Pingqiao_tofu.jpg |
+
+> 本批新增图片均经 Wikimedia Commons API 核验许可；CC BY 图（`ch09.jpg`、`cx-wetlands.jpg`）与 CC BY-SA 图（`cx-crane.jpg`、`ch10.jpg`、`cx-caoyun.jpg`、`cx-qingkou.jpg`）在原图基础上仅缩放为 ≤1920 宽，未作其他改动；`cx-huaiyan.jpg`（公有领域）由 PNG 缩放转 JPEG；`cx-huaiyang-ha.jpg` 为 CC0。再分发请沿用相同许可并保留署名。
+
+第九、十章 BGM 复用已构建曲目，未新编码音频：第九章 `ch05.mp3`（古琴《平沙落雁》）、第十章 `ch06.mp3`（传统器乐《连环扣》），素材与许可见上表。
