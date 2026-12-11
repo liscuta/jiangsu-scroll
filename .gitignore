@@ -10,3 +10,7 @@ dist-single/
 
 # 促销高清大图（体积大，不入库）
 promo-assets/
+
+# 留痕证据 2× 高清原图 PNG（仅本地保留，供参赛页 / 小红书 / B站直接发布；仓库内只保留轻量的 docs/m4-evidence/images/*.webp 与 JSON/MD）
+evidence-shots/
+.tmp-evidence/

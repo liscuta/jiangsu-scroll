@@ -1,0 +1,114 @@
+{
+  "generatedAtBJT": "2026-12-11 22:00:22 +08:00",
+  "commandTemplate": "mcode exec --model minimax/MiniMax-M4 --advisor off --output-format stream-json \"<任务书.txt>\" > <任务>.jsonl",
+  "commandTemplateNote": "调用模板由项目作者提供；日志本身可佐证 providerId=minimax、modelId=MiniMax-M4 与 stream-json 事件流（exec.started / item.* / turn.completed / exec.completed）",
+  "execSamples": [
+    {
+      "task": "mcode-task9a",
+      "runId": "exec_turn_mxirawsh_12e3mc",
+      "sessionId": "mvs_527d98213bd14d6087d984050b9b3991",
+      "providerId": "minimax",
+      "modelId": "MiniMax-M4",
+      "status": "succeeded",
+      "usage": {
+        "inputTokens": 80109,
+        "outputTokens": 65339,
+        "cacheReadTokens": 1013188
+      },
+      "durationSec": 550.5,
+      "outputHead": "两幅 2880×1620 超清画卷已渲染完成并通过自检，`tsc` 与 47 项测试全绿。 ## 交付结果 | 文件 | 尺寸 | 大小 | 用途 | | --- | --- | --- | --- | | `src/assets/art/gs-songjin.webp` | 2880×1620 |…"
+    },
+    {
+      "task": "mcode-task12d",
+      "runId": "exec_turn_mxitt5m6_8octye",
+      "sessionId": "mvs_6c7f3701652c4cec91699e70d3fbb775",
+      "providerId": "minimax_api",
+      "modelId": "MiniMax-M4",
+      "status": "succeeded",
+      "usage": {
+        "inputTokens": 71218,
+        "outputTokens": 26774,
+        "cacheReadTokens": 1022896
+      },
+      "durationSec": 291.2,
+      "outputHead": "两张画卷已修好并重新渲染，验收全部通过。 ## 根因（一个 bug 造成三处故障） `zj-xijindu.js` 石塔券上莲瓣纹样里 `r = (fy1 - fy0) * 0.34` 因透视换算得到**负半径**，`ctx.arc()` 抛 `IndexSizeError`，整个 `draw()`…"
+    },
+    {
+      "task": "mcode-task17c",
+      "runId": "exec_turn_mxiw33nn_uik6b3",
+      "sessionId": "mvs_4841621cbb0342a2b645194285579c4a",
+      "providerId": "minimax_api",
+      "modelId": "MiniMax-M4",
+      "status": "succeeded",
+      "usage": {
+        "inputTokens": 84949,
+        "outputTokens": 81601,
+        "cacheReadTokens": 1250056
+      },
+      "durationSec": 690.1,
+      "outputHead": "四张徐州终章插画已全部创作、渲染并目检完毕，均为 **2880×1620**、体积 > 200KB、渲染零异常。 | 场景 | 成品 | 尺寸 | 体积 | |---|---|---|---| | `xz-huaxiang.js` 汉画像石拓片工坊 | `src/assets/art/xz-huax…"
+    },
+    {
+      "task": "mcode-task20",
+      "runId": "exec_turn_mxixid9q_okkwdz",
+      "sessionId": "mvs_a3f8bb4f82584df2b14046e81a15ddbd",
+      "providerId": "minimax_api",
+      "modelId": "MiniMax-M4",
+      "status": "succeeded",
+      "usage": {
+        "inputTokens": 39394,
+        "outputTokens": 21294,
+        "cacheReadTokens": 415004
+      },
+      "durationSec": 274.8,
+      "outputHead": "单文件 HTML 已打包完成并通过 `file://` 真机实测，双击即可完整体验。 ## 产物 - **`dist-single/jiangsu-scroll.html` — 82.69 MB**，零外链（无 `<script type=\"module\">`、无外链 CSS/字体，favicon …"
+    }
+  ],
+  "gitLog": [
+    "* 94e3e58 feat(promo): 新增纯代码渲染的B站封面与小红书6联参赛图文脚本",
+    "*   c53f439 chore: 关联开源项目 rockbenben/shanhe-14 Fork 谱系，合入《江左补卷录》全本十二章",
+    "|\\  ",
+    "| * 2c0e7e7 docs,feat(contest): 补齐MiniMax M4纯代码制作标识、开源项目rockbenben/shanhe-14致谢、README与Pages部署",
+    "| * 3a9e511 feat(build): 新增独立单文件 HTML 打包脚本（build:single），支持 file:// 直接双击完整运行",
+    "| * 6ae42fc feat(ch11-12,poster): 完成楚汉终篇（连云港/宿迁/徐州）、五大结局、1200x2100江苏游历海报与全本12章多端验收",
+    "| * 53f1be5 feat(ch06-10): 完成淮扬文脉篇（扬州/泰州/南通/盐城/淮安）剧本、16张2880x1620工笔插画与17条风物笺",
+    "| * b5c3c17 feat(ch03-05): 完成吴韵与京口篇（无锡/常州/镇江）剧本、10张2880x1620工笔插画、风物笺与实拍BGM",
+    "| * c0b518d feat(ch02): 完成第二章苏州《姑苏绣影》剧本、五张2880x1620工笔插画、风物笺与古琴BGM",
+    "| * 3b1b89d ch01 升级：2880x1620 纯代码工笔超清画卷、CSS清晰度解放、古琴《醉渔唱晚》BGM 与翻书点击音效",
+    "| * d194051 江左补卷录：卷首 + 第一章样板（引擎 v2、风物笺、氛围、水脉图）",
+    "* 86fd832 feat(art): regenerate woodcut illustrations and keep a full prompt library",
+    "* f3d1b17 feat(reader): add touch back navigation, home entry states and responsive fixes",
+    "* 7e8734f chore(toolchain): bump dependencies and CI actions, deploy with npm ci",
+    "* 4f187cc docs: link sister project and add chapter-cover attribution",
+    "* 13f4810 docs",
+    "* 42a9115 chore: 发布 1.0.0"
+  ],
+  "ghRepoRaw": "{\"createdAt\":\"2026-12-11T12:35:35Z\",\"description\":\"《江左补卷录》— 江苏十三城互动风物长卷｜核心代码与44张2880×1620青绿工笔插画全由 MiniMax M4 纯代码生成渲染（零AI生图/视频模型）｜Fork & 致谢 rockbenben/shanhe-14\",\"homepageUrl\":\"https://liscuta.github.io/jiangsu-scroll/\",\"isFork\":true,\"name\":\"jiangsu-scroll\",\"nameWithOwner\":\"liscuta/jiangsu-scroll\",\"parent\":{\"id\":\"R_kgDOTMprbw\",\"name\":\"shanhe-14\",\"owner\":{\"id\":\"MDQ6VXNlcjI4MjUyOTEz\",\"login\":\"rockbenben\"}},\"pushedAt\":\"2026-12-11T12:40:55Z\",\"url\":\"https://github.com/liscuta/jiangsu-scroll\"}\n",
+  "pagesRunsRaw": "[{\"conclusion\":\"success\",\"createdAt\":\"2026-12-11T12:37:39Z\",\"headBranch\":\"main\",\"name\":\"Deploy to GitHub Pages\",\"status\":\"completed\",\"url\":\"https://github.com/liscuta/jiangsu-scroll/actions/runs/48784126055\"}]\n",
+  "httpHead": "HTTP/2 200 \r\nserver: GitHub.com\r\ncontent-type: text/html; charset=utf-8\r\nlast-modified: Fri, 11 Dec 2026 12:39:11 GMT\r",
+  "artJobsOutput": "DONE   jl-studio  ← ch01/b1, ch01/b2\nDONE   jl-loom  ← ch01/b3, ch01/b4\nDONE   jl-wall  ← ch01/b5\nDONE   jl-qinhuai  ← ch01/b6\nDONE   jl-gold  ← ch01/b7\nDONE   jl-note  ← ch01/b8a, ch01/b8b\nDONE   gs-pingjiang  ← ch02/b1, ch02/b8\nDONE   gs-embroidery  ← ch02/b2a, ch02/b2b, ch02/b3, ch02/b4a, ch02/b4b\nDONE   gs-garden  ← ch02/b5\nDONE   gs-songjin  ← ch02/b6\nDONE   gs-kunqu  ← ch02/b7\nDONE   wx-huishan  ← ch03/b1, ch03/b2a, ch03/b2b, ch03/b3\nDONE   wx-zisha  ← ch03/b4\nDONE   wx-taihu  ← ch03/b5\nDONE   wx-xiju  ← ch03/b6, ch03/b7a, ch03/b7b\nDONE   cz-canal  ← ch04/b1, ch04/b6, ch04/b7\nDONE   cz-shubi  ← ch04/b2, ch04/b3, ch04/b4\nDONE   cz-mogu  ← ch04/b5a, ch04/b5b\nDONE   zj-xijindu  ← ch05/b1, ch05/b2, ch05/b6\nDONE   zj-vinegar  ← ch05/b3\nDONE   zj-jinshan  ← ch05/b4, ch05/b5a, ch05/b5b, ch05/b5c\nDONE   yz-shouxihu  ← ch06/b1, ch06/b2a, ch06/b2b, ch06/b2c, ch06/b8\nDONE   yz-teahouse  ← ch06/b3, ch06/b4\nDONE   yz-diaoban  ← ch06/b5\nDONE   yz-lacquer  ← ch06/b6, ch06/b7a, ch06/b7b, ch06/b7c\nDONE   tz-duotian  ← ch07/c1, ch07/c2, ch07/c8\nDONE   tz-huichuan  ← ch07/c3, ch07/c4a, ch07/c4b, ch07/c4c, ch07/c5\nDONE   tz-academy  ← ch07/c6, ch07/c7\nDONE   nt-lanyin  ← ch08/d1, ch08/d2, ch08/d3\nDONE   nt-kite  ← ch08/d4, ch08/d5a, ch08/d5b, ch08/d5c, ch08/d6\nDONE   nt-haohe  ← ch08/d7, ch08/d8\nDONE   yc-salt  ← ch09/y1, ch09/y2\nDONE   yc-wetland  ← ch09/y3, ch09/y4, ch09/y5a, ch09/y5b, ch09/y5c\nDONE   yc-crane  ← ch09/y6, ch09/y7, ch09/y8\nDONE   ha-caoyun  ← ch10/h1, ch10/h2\nDONE   ha-qingkou  ← ch10/h3, ch10/h4, ch10/h5a, ch10/h5b, ch10/h5c, ch10/h6\nDONE   ha-banquet  ← ch10/h7, ch10/h8\nDONE   hz-yuntai  ← ch11/i1, ch11/i2, ch11/i3, ch11/i4a, ch11/i4b, ch11/i4c\nDONE   hz-xichu  ← ch11/i5, ch11/i6\nDONE   hz-cellar  ← ch11/i7, ch11/i8, ch11/i9\nDONE   xz-huaxiang  ← ch12/j1, ch12/j2, ch12/j3, ch12/j4a, ch12/j4b, ch12/j4c\nDONE   xz-bingmayong  ← ch12/j5\nDONE   xz-yunlong  ← ch12/j6, ch12/j7\nDONE   xz-finale  ← ch12/j8, ch12/j9, ch12/j10a, ch12/j10b, ch12/j10c, ch12/j11, ch12/j12, ch12/j13, ch12/j14\n\n全部 slug 已有绘制记录\n",
+  "codeSnippets": {
+    "gs-kunqu": "// 江左补卷录 · 夜雨平江古戏台 —— 水磨昆腔华彩夜景（空镜见人：无人物、无文字、无印章）\nimport { mulberry32, makeNoise } from '../lib/noise.js';\nimport { grainOverlay, bottomShade } from '../lib/paper.js';\nimport { softBlob, mist, inkLine, wash, leaf, gongbiMountain, brickField, rain } from '../lib/gongbi.js';\n\nconst W = 1920, H = 1080, WY = 706, CX = 960;\nconst LIGHTS = [];\nconst poly = (ctx, pts) => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); };\nconst quad = (ctx, a, b, c, d, fill) => { poly(ctx, [a, b, c, d]); ctx.fillStyle = fill; ctx.fill(); };\nconst lin = (ctx, x0, y0, x1, y1, stops) => { const g = ctx.createLinearGradient(x0, y0, x1, y1); for (const s of stops) g.addColorStop(s[0], s[1]); return g; };\nconst line = (ctx, a, b, c, w) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); };\nconst COLS = [520, 730, 1190, 1400];\n\nfunction lattice(ctx, q, nu, nv, col, w) {\n  ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath();\n  for (let i = 1; i < nu; i++) { const u = i / nu, a = [q[0][0] + (q[1][0] - q[0][0]) * u, q[0][1] + (q[1][1] - q[0][1]) * u], b = [q[3][0] + (q[2][0] - q[3][0]) * u, q[3][1] + (q[2][1] - q[3][1]) * u]; ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }\n  for (let j = 1; j < nv; j++) { const v = j / nv, a = [q[0][0] + (q[3][0] - q[0][0]) * v, q[0][1] + (q[3][1] - q[0][1]) * v], b = [q[1][0] + (q[2][0] - q[1][0]) * v, q[1][1] + (q[2][1] - q[1][1]) * v]; ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }\n  ctx.stroke();\n}\n\n// ---------- 夜空与远景 ----------\nfunction sky(ctx) {\n  ctx.fillStyle = lin(ctx, 0, 0, 0, 480, [[0, '#0e1f2d'], [0.45, '#17323f'], [0.8, '#1e3f4c'], [1, '#2a4c55']]);\n  ctx.fillRect(0, 0, W, H);",
+    "xz-finale": "// 江左补卷录 · 彭城大风 —— 终章压轴《江左风物图》十二城合璧全卷（空镜见人：无人物、无文字、无印章）\nimport { mulberry32, makeNoise, fbm } from '../lib/noise.js';\nimport { grainOverlay, bottomShade } from '../lib/paper.js';\nimport { softBlob, inkLine, gongbiMountain, foliage } from '../lib/gongbi.js';\n\nconst W = 1920, H = 1080, TAU = 6.2832;\nconst lin = (ctx, x0, y0, x1, y1, stops) => { const g = ctx.createLinearGradient(x0, y0, x1, y1); for (const s of stops) g.addColorStop(s[0], s[1]); return g; };\nconst poly = (ctx, pts) => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); };\nconst arc = (ctx, x, y, r, a0, a1, ccw) => { ctx.arc(x, y, Math.max(0.5, r), a0, a1, ccw); };\n\n// 手卷局部坐标（1500×430）→ 屏幕\nconst SO = [250, 336], EX = [0.9467, -0.0053], EY = [0.037, 0.93], LW = 1500, LH = 430, PX0 = 300, PY0 = 16, PW = 1130, PH = 398;\nfunction ridge(seed, x0, x1, y0, amp, n = 48) {\n  const nz = makeNoise(seed), pts = [];\n  for (let i = 0; i <= n; i++) { const t = i / n, x = x0 + (x1 - x0) * t; pts.push([x, y0 - amp * (fbm(nz, t * 4.4, seed * 0.37, 5) * 1.4 - 0.28) - amp * 0.26 * Math.sin(Math.PI * t)]); }\n  return pts;\n}\nfunction desk(ctx) { // 紫檀长案 + 台灯光晕\n  ctx.fillStyle = lin(ctx, 0, 0, 0, H, [[0, '#3c2129'], [0.5, '#2c161d'], [1, '#190b10']]); ctx.fillRect(0, 0, W, H);\n  const rnd = mulberry32(9);\n  for (let i = 0; i < 210; i++) {\n    const y = rnd() * H;\n    ctx.strokeStyle = rnd() < 0.6 ? `rgba(12,4,8,${0.16 + rnd() * 0.24})` : `rgba(214,150,120,${0.04 + rnd() * 0.08})`;\n    ctx.lineWidth = 0.6 + rnd() * 1.6;"
+  },
+  "shotMeta": {
+    "m4b1": {
+      "file": "m4-b1-studio.png",
+      "bytes": 1722872,
+      "sha256": "0a00166b37ab1836"
+    },
+    "hdB1": {
+      "file": "hd-b1-studio.png",
+      "bytes": 3797552,
+      "sha256": "092f7e72254a0a15"
+    }
+  },
+  "xijindu": {
+    "found": true,
+    "task": "mcode-task12d",
+    "excerpt": "fb-a987-58c17fd94a8e:reasoning\",\"type\":\"reasoning\",\"contentDelta\":\" t, 1.42 * s, 0.09 * s, 0, 0, Math.PI)` — if radius is negative → throws IndexSizeError! `0.09 * s` = 7\"}}"
+  },
+  "testOutput": "\n> jiangsu-scroll@0.1.0 test\n> vitest run\n\n\n RUN  v5.1.2 <repo>\n\n\n Test Files  9 passed (9)\n      Tests  64 passed (64)\n   Start at  22:00:31\n   Duration  2.00s (import 95%, transform 2%, tests 2%, worker 1%)\n\n",
+  "auditOutput": "\n> jiangsu-scroll@0.1.0 audit\n> tsx scripts/audit-assets.mts\n\naudit OK · 章 12 · 拍 125 · 风物笺 45\n",
+  "tscOutput": ""
+}

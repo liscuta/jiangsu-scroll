@@ -7,7 +7,9 @@
 [![MiniMax M4](https://img.shields.io/badge/核心代码-MiniMax%20M4%20纯代码-a8322a?style=flat-square)](#代码与效果验真指南一键复现)
 
 - 在线试玩：<https://liscuta.github.io/jiangsu-scroll/>
-- 仓库地址：<https://github.com/liscuta/jiangsu-scroll>
+- 仓库地址：<https://github.com/liscuta/jiangsu-scroll/>
+- **MiniMax M4 全程开发与纯代码渲染留痕证据**：[`docs/m4-evidence/DEVELOPMENT-LOG.md`](docs/m4-evidence/DEVELOPMENT-LOG.md)（47 次真实执行明细 · 5 张留痕证据图 · 每条记录附 `rawLogSha256` 可溯源）
+- **一键独立验真**（clone 后无需原始日志、无需网络）：`node scripts/verify-m4-evidence.mjs`
 
 故事是虚构的，风物是真的。你是南京一位年轻的古书画修复师，要补全一幅残缺的清代长卷《江左风物图》，沿长江与京杭大运河走遍江苏十三城，每到一处，遇一位守艺人，补一段画，也做出自己的选择。
 
