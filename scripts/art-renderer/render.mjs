@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '../..');
 const OUT = path.join(ROOT, 'src/assets/art');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const CWEBP = '/opt/homebrew/bin/cwebp';
-const ALL = ['jl-studio', 'jl-loom', 'jl-wall', 'jl-qinhuai', 'jl-gold', 'jl-note', 'gs-pingjiang', 'gs-embroidery', 'gs-garden', 'gs-songjin', 'gs-kunqu', 'wx-huishan', 'wx-zisha', 'wx-taihu', 'wx-xiju', 'cz-canal', 'cz-shubi', 'cz-mogu', 'zj-xijindu', 'zj-vinegar', 'zj-jinshan', 'yz-shouxihu', 'yz-diaoban', 'yz-lacquer', 'yz-teahouse', 'tz-duotian', 'tz-huichuan', 'tz-academy', 'nt-lanyin', 'nt-kite', 'nt-haohe', 'yc-salt', 'yc-wetland', 'yc-crane', 'ha-caoyun', 'ha-qingkou', 'ha-banquet'];
+const ALL = ['jl-studio', 'jl-loom', 'jl-wall', 'jl-qinhuai', 'jl-gold', 'jl-note', 'gs-pingjiang', 'gs-embroidery', 'gs-garden', 'gs-songjin', 'gs-kunqu', 'wx-huishan', 'wx-zisha', 'wx-taihu', 'wx-xiju', 'cz-canal', 'cz-shubi', 'cz-mogu', 'zj-xijindu', 'zj-vinegar', 'zj-jinshan', 'yz-shouxihu', 'yz-diaoban', 'yz-lacquer', 'yz-teahouse', 'tz-duotian', 'tz-huichuan', 'tz-academy', 'nt-lanyin', 'nt-kite', 'nt-haohe', 'yc-salt', 'yc-wetland', 'yc-crane', 'ha-caoyun', 'ha-qingkou', 'ha-banquet', 'hz-yuntai', 'hz-xichu', 'hz-cellar', 'xz-huaxiang', 'xz-bingmayong', 'xz-yunlong', 'xz-finale'];
 const PW = 2880, PH = 1620;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 

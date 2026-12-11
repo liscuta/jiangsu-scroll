@@ -497,6 +497,144 @@ def build_bgm_ch06():
     print(f'[bgm] ch06.mp3  segment {t0:.1f}s–{t1:.1f}s ({t1 - t0:.1f}s)  peak={20 * np.log10(np.max(np.abs(y))):.1f}dB  '
           f'rms={20 * np.log10(np.sqrt(np.mean(y ** 2))):.1f}dB')
 
+def build_bgm_ch11():
+    """第十一章《海州楚风》BGM：古陶埙独奏（《Recording of Xun》），规格与 ch01–ch06.mp3 一致。
+
+    输入 BGM_DIR/xun.ogg（File:Recording of Xun.ogg，CC BY-SA 3.0，David290 演奏录制）。
+    原始素材很短（约 28 秒），因此不硬截 112–142s：先去掉首尾静音取全曲完整乐句，
+    再以 1.5 秒等功率交叉淡化做无缝衔接，把乐句连成约 150 秒的篇幅，
+    之后在 112s–142s 之间找能量最低的乐句间隙收尾 → 40Hz 高通 + 8.5kHz 低通柔化
+    → loudnorm 两遍线性标准化（I=-22 / TP=-2 / LRA=9）→ 首尾各 2.5 秒余弦淡入淡出
+    → 立体声 160kbps MP3。
+    """
+    src = os.path.join(BGM_DIR, 'xun.ogg')
+    x = load(src, ch=2)
+    mono = x.mean(axis=1)
+    hop = int(0.05 * SR)
+    env = np.array([np.sqrt(np.mean(mono[i:i + hop] ** 2)) for i in range(0, len(mono) - hop, hop)])
+    db = 20 * np.log10(np.maximum(env, 1e-9))
+    # 去掉首尾静音，取完整乐句
+    thr = float(np.max(db)) - 45.0
+    nz = np.where(db > thr)[0]
+    a = max(0, int(nz[0] * hop) - int(0.05 * SR))
+    b = min(len(x), int((nz[-1] + 1) * hop) + int(0.25 * SR))
+    seg = x[a:b]
+    # 无缝衔接：等功率交叉淡化（1.5s），把短乐句连成足够长的篇幅
+    xf = min(int(1.5 * SR), len(seg) // 4)
+    reps = int(np.ceil(150.0 * SR / max(1, len(seg) - xf)))
+    body = seg.copy()
+    fo = np.cos(np.linspace(0, np.pi / 2, xf))[:, None]
+    fi = np.sin(np.linspace(0, np.pi / 2, xf))[:, None]
+    for _ in range(reps - 1):
+        body = np.concatenate([body[:len(body) - xf], body[len(body) - xf:] * fo + seg[:xf] * fi, seg[xf:]])
+    mono2 = body.mean(axis=1)
+    env2 = np.array([np.sqrt(np.mean(mono2[i:i + hop] ** 2)) for i in range(0, len(mono2) - hop, hop)])
+    db2 = 20 * np.log10(np.maximum(env2, 1e-9))
+    lo, hi = int(112 / 0.05), int(142 / 0.05)
+    win = 12
+    best, best_v = lo, 1e9
+    for i in range(lo, min(hi - win, len(db2) - win)):
+        v = float(np.mean(db2[i:i + win]))
+        if v < best_v:
+            best, best_v = i, v
+    t1 = (best + win // 2) * 0.05 if len(db2) > hi else len(body) / SR - 0.5
+    seg = body[:int(t1 * SR)]
+
+    sos_hp = signal.butter(2, 40, 'hp', fs=SR, output='sos')
+    sos_lp = signal.butter(2, 8500, 'lp', fs=SR, output='sos')
+    seg = signal.sosfilt(sos_lp, signal.sosfilt(sos_hp, seg, axis=0), axis=0)
+
+    with tempfile.TemporaryDirectory() as td:
+        raw = os.path.join(td, 'raw.wav')
+        save_wav(raw, seg)
+        p = run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'loudnorm=I=-22:TP=-2:LRA=9:print_format=json', '-f', 'null', '-'])
+        err = p.stderr.decode('utf-8', 'ignore')
+        m = json.loads(err[err.rindex('{'):err.rindex('}') + 1])
+        measured = {
+            'measured_I': m['input_i'],
+            'measured_TP': m['input_tp'],
+            'measured_LRA': m['input_lra'],
+            'measured_thresh': m['input_thresh'],
+            'target_offset': m['target_offset'],
+        }
+        af = ('loudnorm=I=-22:TP=-2:LRA=9:linear=true:measured_I={measured_I}:measured_TP={measured_TP}:'
+              'measured_LRA={measured_LRA}:measured_thresh={measured_thresh}:offset={target_offset}').format(**measured)
+        norm = os.path.join(td, 'norm.wav')
+        run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-ar', str(SR), '-c:a', 'pcm_s24le', norm], check=True)
+        y = load(norm, ch=2)
+    y = fade(y, 2.5, 2.5)
+    peak = np.max(np.abs(y))
+    if peak > 0.98:
+        y *= 0.98 / peak
+    dst = os.path.join(OUT, 'ch11.mp3')
+    with tempfile.TemporaryDirectory() as td:
+        w = os.path.join(td, 'out.wav')
+        save_wav(w, y)
+        run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-c:a', 'libmp3lame', '-b:a', '160k', '-ar', str(SR), '-ac', '2', dst], check=True)
+    print(f'[bgm] ch11.mp3  xun looped x{reps} (source {len(seg) / SR:.1f}s)  out {t1:.1f}s  '
+          f'peak={20 * np.log10(np.max(np.abs(y))):.1f}dB  rms={20 * np.log10(np.sqrt(np.mean(y ** 2))):.1f}dB')
+
+
+def build_bgm_ch12():
+    """第十二章《彭城大风》BGM：二胡《江河水》节选，规格与 ch01–ch06.mp3 完全一致。
+
+    输入 BGM_DIR/jiangheshui.ogg（File:江河水.ogg，CC BY-SA 4.0，黄海怀编曲 / David290 录音）。
+    处理：取原曲开头起音 → 在 112s–142s 之间找能量最低的乐句间隙收尾（便于循环衔接）
+    → 40Hz 高通 + 8.5kHz 低通柔化 → loudnorm 两遍线性标准化（I=-22 / TP=-2 / LRA=9）
+    → 首尾各 2.5 秒余弦淡入淡出 → 立体声 160kbps MP3。
+    """
+    src = os.path.join(BGM_DIR, 'jiangheshui.ogg')
+    x = load(src, ch=2)
+    mono = x.mean(axis=1)
+    hop = int(0.05 * SR)
+    env = np.array([np.sqrt(np.mean(mono[i:i + hop] ** 2)) for i in range(0, len(mono) - hop, hop)])
+    db = 20 * np.log10(np.maximum(env, 1e-9))
+    t0 = 0.0
+    lo, hi = int(112 / 0.05), int(142 / 0.05)
+    win = 12
+    best, best_v = lo, 1e9
+    for i in range(lo, min(hi - win, len(db) - win)):
+        v = float(np.mean(db[i:i + win]))
+        if v < best_v:
+            best, best_v = i, v
+    t1 = (best + win // 2) * 0.05 if len(db) > hi else len(x) / SR - 0.5
+    seg = x[int(t0 * SR):int(t1 * SR)]
+
+    sos_hp = signal.butter(2, 40, 'hp', fs=SR, output='sos')
+    sos_lp = signal.butter(2, 8500, 'lp', fs=SR, output='sos')
+    seg = signal.sosfilt(sos_lp, signal.sosfilt(sos_hp, seg, axis=0), axis=0)
+
+    with tempfile.TemporaryDirectory() as td:
+        raw = os.path.join(td, 'raw.wav')
+        save_wav(raw, seg)
+        p = run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'loudnorm=I=-22:TP=-2:LRA=9:print_format=json', '-f', 'null', '-'])
+        err = p.stderr.decode('utf-8', 'ignore')
+        m = json.loads(err[err.rindex('{'):err.rindex('}') + 1])
+        measured = {
+            'measured_I': m['input_i'],
+            'measured_TP': m['input_tp'],
+            'measured_LRA': m['input_lra'],
+            'measured_thresh': m['input_thresh'],
+            'target_offset': m['target_offset'],
+        }
+        af = ('loudnorm=I=-22:TP=-2:LRA=9:linear=true:measured_I={measured_I}:measured_TP={measured_TP}:'
+              'measured_LRA={measured_LRA}:measured_thresh={measured_thresh}:offset={target_offset}').format(**measured)
+        norm = os.path.join(td, 'norm.wav')
+        run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-ar', str(SR), '-c:a', 'pcm_s24le', norm], check=True)
+        y = load(norm, ch=2)
+    y = fade(y, 2.5, 2.5)
+    peak = np.max(np.abs(y))
+    if peak > 0.98:
+        y *= 0.98 / peak
+    dst = os.path.join(OUT, 'ch12.mp3')
+    with tempfile.TemporaryDirectory() as td:
+        w = os.path.join(td, 'out.wav')
+        save_wav(w, y)
+        run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-c:a', 'libmp3lame', '-b:a', '160k', '-ar', str(SR), '-ac', '2', dst], check=True)
+    print(f'[bgm] ch12.mp3  segment {t0:.1f}s–{t1:.1f}s ({t1 - t0:.1f}s)  peak={20 * np.log10(np.max(np.abs(y))):.1f}dB  '
+          f'rms={20 * np.log10(np.sqrt(np.mean(y ** 2))):.1f}dB')
+
+
 # ---------------------------------------------------------------- 点击声
 def build_click():
     """物理声学建模：红木轻叩 / 青玉落案。
@@ -529,22 +667,31 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     # JS_ONLY=ch02 时只重建第二章 BGM（其余素材需各自的原始下载件）
     only = os.environ.get('JS_ONLY')
-    if only not in ('ch02', 'ch03', 'ch04', 'ch05', 'ch06'):
+    only_set = set(only.split(',')) if only else None
+
+    def want(k):
+        return only_set is None or k in only_set
+
+    if want('ch01'):
         build_bgm()
         build_page('page1.ogg', 'sfx-page-1.mp3', 1)
         build_page('pages.ogg', 'sfx-page-2.mp3', 2)
         build_click()
-    if only in (None, 'ch02'):
+    if want('ch02'):
         build_bgm_ch02()
-    if only in (None, 'ch03'):
+    if want('ch03'):
         build_bgm_ch03()
-    if only in (None, 'ch04'):
+    if want('ch04'):
         build_bgm_ch04()
-    if only in (None, 'ch05'):
+    if want('ch05'):
         build_bgm_ch05()
-    if only in (None, 'ch06'):
+    if want('ch06'):
         build_bgm_ch06()
-    for f in ('ch01.mp3', 'ch02.mp3', 'ch03.mp3', 'ch04.mp3', 'ch05.mp3', 'ch06.mp3', 'sfx-page-1.mp3', 'sfx-page-2.mp3', 'sfx-click.mp3'):
+    if want('ch11'):
+        build_bgm_ch11()
+    if want('ch12'):
+        build_bgm_ch12()
+    for f in ('ch01.mp3', 'ch02.mp3', 'ch03.mp3', 'ch04.mp3', 'ch05.mp3', 'ch06.mp3', 'ch11.mp3', 'ch12.mp3', 'sfx-page-1.mp3', 'sfx-page-2.mp3', 'sfx-click.mp3'):
         p = os.path.join(OUT, f)
         d = run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration,bit_rate:stream=codec_name,sample_rate,channels',
                  '-of', 'default=nw=1', p]).stdout.decode()

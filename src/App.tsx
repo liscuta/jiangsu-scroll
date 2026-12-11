@@ -47,7 +47,7 @@ function visitedOf(story: Story | undefined, st: ReaderState | null): string[] {
 }
 
 // 仅开发期：?beat=ch01/b5&flags=复古,受托 直达某拍；?cover=ch01 直达章封；?end=e-trust 直达结局；?codex=yunjin / ?map=1 直接开抽屉/地图（用于截图自检）
-function debugInit(): { session: Session; codex: string | null; map: boolean } | null {
+function debugInit(): { session: Session; codex: string | null; map: boolean; poster: boolean } | null {
   if (!import.meta.env.DEV) return null
   const q = new URLSearchParams(window.location.search)
   const story = builtinStories[0]
@@ -61,7 +61,7 @@ function debugInit(): { session: Session; codex: string | null; map: boolean } |
     const [cid, bid] = beat.split('/')
     state = { ...base, chapter: Math.max(0, story.chapters.findIndex((c) => c.id === cid)), beatId: bid }
   } else if (end) state = { ...base, chapter: story.chapters.length - 1, beatId: null, ended: { endingId: end } }
-  return { session: { story, state }, codex: q.get('codex'), map: q.get('map') === '1' }
+  return { session: { story, state }, codex: q.get('codex'), map: q.get('map') === '1', poster: q.get('poster') === '1' }
 }
 
 function Shell() {
@@ -201,6 +201,10 @@ function Shell() {
           <EndingCard
             story={sv}
             ending={ending}
+            visitedChapters={visitedOf(sv, state)}
+            openedCodexCount={state.codex.length}
+            flags={state.flags}
+            initialPosterOpen={dbg?.poster ?? false}
             onRestart={() => {
               const fresh = startStory(sv)
               setEndView('card')

@@ -42,13 +42,15 @@
 
 ## 程序化代码渲染画作（非实拍）
 
-以下 6 张 2880×1620 插画（`cx-gold.webp` 以及 `src/assets/art/jl-*.webp` 共 6 张）均由 MiniMax-M4 编写 `scripts/art-renderer/` 下的纯代码渲染生成：Canvas 2D 程序化绘制新中式青绿工笔画面，离线截图后转 WebP，**未使用任何 AI 生图模型**，也非实拍。渲染源码可复跑：`npm run render:art`。各张的 `n` / `slug` / `source` 记录见 `scripts/_art_jobs.json`。
+以下风物笺配图（`cx-gold.webp`、`cx-songjin.webp`、`cx-taizhouxuepai.webp`、`cx-yuntaishan.webp`、`cx-yanghe.webp`）与 `src/assets/art/` 下全部 44 张 2880×1620 叙事插画均由 MiniMax-M4 编写 `scripts/art-renderer/` 下的纯代码渲染生成：Canvas 2D 程序化绘制新中式青绿工笔画面，离线截图后转 WebP，**未使用任何 AI 生图模型**，也非实拍。渲染源码可复跑：`npm run render:art`。各张的 `n` / `slug` / `source` 记录见 `scripts/_art_jobs.json`。
 
 | 文件 | 内容 | 来源 |
 | --- | --- | --- |
 | `cx-songjin.webp` | 苏州宋锦与桃花坞梨木雕版案头。Commons 上未找到可用的宋锦实拍，故以本作插画 `gs-songjin` 作示意；该文件与 `src/assets/art/gs-songjin.webp` 字节一致，风物笺内标注「程序化青绿工笔代码渲染（非实拍）」 | 本作插画（MiniMax-M4 纯代码渲染，源码 `scripts/art-renderer/scenes/gs-songjin.js`） |
 | `cx-taizhouxuepai.webp` | 泰州安定书院与线装书案。Commons 上未检索到安定书院、崇儒祠或泰州学派题材的合规实拍/公版图，故以本作插画 `tz-academy` 作示意；该文件与 `src/assets/art/tz-academy.webp` 字节一致，风物笺内标注「程序化青绿工笔代码渲染（非实拍）」 | 本作插画（MiniMax-M4 纯代码渲染，源码 `scripts/art-renderer/scenes/tz-academy.js`） |
 | `cx-gold.webp` | 金箔锻制案头。Commons 上未找到可用的南京金箔实拍，故以本作插画 `jl-gold` 作示意；该文件与 `src/assets/art/jl-gold.webp` 字节一致，风物笺内标注「程序化青绿工笔代码渲染（非实拍）」 | 本作插画（MiniMax-M4 纯代码渲染，源码 `scripts/art-renderer/scenes/jl-gold.js`） |
+| `cx-yuntaishan.webp` | 连云港云台山云海与迎客松。Commons 上以「云台山」检索到的实拍多为河南云台山或马祖列岛云台山，未检索到连云港云台山本体的合规实拍，故以本作插画 `hz-yuntai` 作示意；该文件与 `src/assets/art/hz-yuntai.webp` 字节一致，风物笺内标注「程序化青绿工笔代码渲染（非实拍）」 | 本作插画（MiniMax-M4 纯代码渲染，源码 `scripts/art-renderer/scenes/hz-yuntai.js`） |
+| `cx-yanghe.webp` | 宿迁百年酒坊老窖池与古酒坛。Commons 上未检索到洋河、双沟酒坊或老窖池的合规实拍，故以本作插画 `hz-cellar` 作示意；该文件与 `src/assets/art/hz-cellar.webp` 字节一致，风物笺内标注「程序化青绿工笔代码渲染（非实拍）」 | 本作插画（MiniMax-M4 纯代码渲染，源码 `scripts/art-renderer/scenes/hz-cellar.js`） |
 
 淮扬文脉篇（第六至十章）另有 16 张 2880×1620 程序化插画（yz- / tz- / nt- / yc- / ha- 五个前缀），同为 MiniMax-M4 纯代码渲染，源码分别位于 `scripts/art-renderer/scenes/<slug>.js`，清单见 `scripts/_art_jobs.json`。
 
@@ -125,3 +127,46 @@
 > 本批新增图片均经 Wikimedia Commons API 核验许可；CC BY 图（`ch09.jpg`、`cx-wetlands.jpg`）与 CC BY-SA 图（`cx-crane.jpg`、`ch10.jpg`、`cx-caoyun.jpg`、`cx-qingkou.jpg`）在原图基础上仅缩放为 ≤1920 宽，未作其他改动；`cx-huaiyan.jpg`（公有领域）由 PNG 缩放转 JPEG；`cx-huaiyang-ha.jpg` 为 CC0。再分发请沿用相同许可并保留署名。
 
 第九、十章 BGM 复用已构建曲目，未新编码音频：第九章 `ch05.mp3`（古琴《平沙落雁》）、第十章 `ch06.mp3`（传统器乐《连环扣》），素材与许可见上表。
+
+## 第十一章《海州楚风》（连云港 · 宿迁）与第十二章《彭城大风》（徐州）新增
+
+| 文件 | 内容 | 作者 | 许可 | 文件页 |
+| --- | --- | --- | --- | --- |
+| `ch11.jpg` | 连云港花果山景区实拍（第十一章章封） | David290 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:花果山景区_IMG_9094.jpg |
+| `cx-huaguoshan.jpg` | 连云港花果山山门 | Sprt98 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:花果山山门.jpg |
+| `cx-xiangwang.jpg` | 宿迁项王故里英风阁 | WeelStone | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:宿迁项王故里英风阁(1)_-_panoramio.jpg |
+| `ch12.jpg` | 从徐州云龙山俯视云龙湖（第十二章章封） | Sprt98 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:从云龙山俯视云龙湖.jpg |
+| `cx-huaxiang.jpg` | 徐州汉画像石艺术馆 | 三猎 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:徐州汉画像石艺术馆.jpg |
+| `cx-bingmayong.jpg` | 徐州狮子山汉墓出土西汉陶俑（Chariot Official Figure, Early Western Han, No.1 Pit） | Cangminzho | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:徐州汉兵马俑0147.jpg |
+| `cx-yunlong.jpg` | 徐州云龙山观景台眺望云龙湖 | Huanokinhejo | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:观景台眺望云龙湖.jpg |
+| `cx-xuzhou-cuisine.jpg` | 一盘地锅鸡 | Yangchengu | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:一盘地锅鸡.jpg |
+
+> 本批新增图片均经 Wikimedia Commons API 核验许可；CC BY-SA 图（`ch11.jpg`、`cx-huaguoshan.jpg`、`cx-huaxiang.jpg`、`cx-bingmayong.jpg`、`cx-yunlong.jpg`、`ch12.jpg`）与 CC BY 图（`cx-xiangwang.jpg`、`cx-xuzhou-cuisine.jpg`）在原图基础上仅缩放为 ≤1920 宽，未作其他改动。再分发请沿用相同许可并保留署名。
+
+### 如实省略说明（绝不张冠李戴）
+
+- 云台山（风物笺 `yuntaishan`）**无实拍，改以本作插画示意**：Commons 上以「云台山」检索到的实拍，多为河南云台山或马祖列岛（台湾）云台山；其中 `File:云台山 - Yuntai Mountain - 2014.04 - panoramio.jpg` 经 API 核验 ImageDescription 为「Yuntai Mountain, Nangan/Nankan Township, Lienchiang County (the Matsu Islands), Taiwan」，并非连云港云台山，已弃用。Commons 上未检索到连云港云台山本体的合规实拍，故不收实拍，改以本作程序化插画 `hz-yuntai` 作示意，登记为 `cx-yuntaishan.webp`（见上「程序化代码渲染画作」一节）。
+- 洋河 · 双沟白酒（风物笺 `yanghe-shuanggou`）**无实拍，改以本作插画示意**：Commons 上未检索到洋河、双沟酒坊或老窖池的合规实拍，故不收实拍，改以本作程序化插画 `hz-cellar` 作示意，登记为 `cx-yanghe.webp`（见上「程序化代码渲染画作」一节）。
+
+### 第十一、十二章的 7 张程序化插画（非实拍）
+
+第十一章《海州楚风》与第十二章《彭城大风》共 7 张 2880×1620 插画，均由 MiniMax-M4 纯代码渲染（`npm run render:art` 可复跑），未使用任何 AI 生图模型，也非实拍；风物笺配图 `cx-yuntaishan.webp`、`cx-yanghe.webp` 即分别取自其中的 `hz-yuntai`、`hz-cellar`。
+
+| 插画 slug | 内容 | 源码 |
+| --- | --- | --- |
+| `hz-yuntai` | 连云港云台山云海与迎客松 | `scripts/art-renderer/scenes/hz-yuntai.js` |
+| `hz-xichu` | 宿迁项王故里英风阁与千年古槐 | `scripts/art-renderer/scenes/hz-xichu.js` |
+| `hz-cellar` | 宿迁百年酒坊老窖池与古酒坛 | `scripts/art-renderer/scenes/hz-cellar.js` |
+| `xz-huaxiang` | 徐州汉画像石拓片工坊 | `scripts/art-renderer/scenes/xz-huaxiang.js` |
+| `xz-bingmayong` | 徐州狮子山汉兵马俑坑 | `scripts/art-renderer/scenes/xz-bingmayong.js` |
+| `xz-yunlong` | 徐州云龙山放鹤亭暮色与云龙湖 | `scripts/art-renderer/scenes/xz-yunlong.js` |
+| `xz-finale` | 金陵修复所大画案 · 十二段合卷 | `scripts/art-renderer/scenes/xz-finale.js` |
+
+## 第十一、十二章 BGM（新增编码）
+
+| 文件 | 素材 | 作者 / 演奏 | 许可 | 文件页 |
+| --- | --- | --- | --- | --- |
+| `public/sound/ch11.mp3` | 古陶埙独奏（取自 `File:Recording of Xun.ogg`，原始时长约 28 秒） | David290（演奏录制） | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Recording_of_Xun.ogg |
+| `public/sound/ch12.mp3` | 二胡《江河水》（取自 `File:江河水.ogg`，黄海怀编曲） | 黄海怀（编曲）· David290（录音） | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:江河水.ogg |
+
+> 两曲均以 `scripts/build-audio.py` 处理：40Hz 高通 + 8.5kHz 低通柔化 → loudnorm 两遍线性标准化（I=-22 / TP=-2 / LRA=9）→ 首尾各 2.5 秒余弦淡变 → 立体声 160kbps MP3。`ch11.mp3` 因原始素材仅约 28 秒，不硬截 112–142s，而是先取全曲完整乐句（去首尾静音），再以 1.5 秒等功率交叉淡化无缝衔接至足够篇幅，最后在 112–142s 区间取能量最低的乐句间隙收尾；`ch12.mp3` 与 ch01–ch06 完全同规格。再分发请沿用相同许可并保留署名。

@@ -365,3 +365,39 @@ a { color: inherit; }
   .cover:not(.cover--artview) .cover-credit, .ending .cover-credit { max-width: 100%; padding: 0 12px; text-align: center; }
   .reader--immersive { padding-bottom: 48px; }
 }
+/* ───────── 游历海报 ───────── */
+.ending-btn--primary {
+  position: relative; border-color: var(--seal); color: var(--seal); padding: 10px 26px;
+  letter-spacing: 0.12em; font-weight: 600;
+}
+.ending-btn--primary::after { content: ''; position: absolute; inset: 3px; border: 1px solid rgba(168, 50, 42, 0.35); pointer-events: none; }
+.ending-btn--primary:hover { background: var(--seal); border-color: var(--seal); color: var(--paper); }
+.ending.cover--photo .ending-actions button.ending-btn--primary { border-color: #e6c79c; color: #f6e6c8; background: rgba(20, 16, 10, 0.5); }
+.ending.cover--photo .ending-actions button.ending-btn--primary:hover { background: #f0ead9; color: #1a150e; border-color: #f0ead9; }
+.poster-modal {
+  position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px 16px;
+  background: rgba(12, 10, 6, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.poster-sheet {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: min(520px, 100%); max-height: 94dvh;
+  padding: 46px 18px 16px; background: var(--paper); color: var(--ink); border-radius: 3px;
+  border: 1px solid rgba(176, 122, 58, 0.45); box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+}
+/* 关闭按钮：独占顶部标题栏留白，绝不压住海报预览的装裱边框 */
+.poster-sheet > .drawer-close { top: 8px; right: 10px; }
+.poster-preview {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 72vh; object-fit: contain;
+  border: 1px solid rgba(34, 32, 28, 0.18); background: var(--paper); box-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+}
+.poster-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+@media (max-width: 720px) {
+  .poster-sheet { padding: 42px 12px 12px; gap: 10px; }
+  .poster-sheet > .drawer-close { top: 6px; right: 8px; }
+  .poster-preview { max-height: 64vh; }
+  .poster-actions button { padding: 9px 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .poster-modal { animation: fade-in 0.25s ease both; }
+  .poster-sheet { animation: poster-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes poster-in { from { transform: translateY(16px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
+}

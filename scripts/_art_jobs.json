@@ -294,5 +294,61 @@
     "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
     "size": "2880x1620",
     "desc": "淮安河下食案：淮扬真味案头，青瓷碗盏与升起的热气。"
+  },
+  {
+    "n": "ch11/i1, ch11/i2, ch11/i3, ch11/i4a, ch11/i4b, ch11/i4c",
+    "slug": "hz-yuntai",
+    "source": "scripts/art-renderer/scenes/hz-yuntai.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "连云港云台山的云海与迎客松：青绿山体自海雾里层层抬起，山腰云气翻涌，崖畔一株迎客松探出，海退成陆的滩涂在山脚铺开。"
+  },
+  {
+    "n": "ch11/i5, ch11/i6",
+    "slug": "hz-xichu",
+    "source": "scripts/art-renderer/scenes/hz-xichu.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "宿迁项王故里的英风阁与千年古槐：重檐楼阁立在青砖院墙之内，院中一株数人合抱的古槐枝干虬曲如铁，暮色里楚风雄浑。"
+  },
+  {
+    "n": "ch11/i7, ch11/i8, ch11/i9",
+    "slug": "hz-cellar",
+    "source": "scripts/art-renderer/scenes/hz-cellar.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "宿迁百年酒坊的老窖池与古酒坛：深褐色的老窖泥池排开，池边堆着粮醅，墙边一排排封着泥口、贴着红纸年份的陶酒坛。"
+  },
+  {
+    "n": "ch12/j1, ch12/j2, ch12/j3, ch12/j4a, ch12/j4b, ch12/j4c",
+    "slug": "xz-huaxiang",
+    "source": "scripts/art-renderer/scenes/xz-huaxiang.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "徐州汉画像石拓片工坊：院中铺着一张张宣纸，纸上压着石头，石面上是车马出行与朱雀铺首的浅浮雕，拓包与棕刷搁在一旁。"
+  },
+  {
+    "n": "ch12/j5",
+    "slug": "xz-bingmayong",
+    "source": "scripts/art-renderer/scenes/xz-bingmayong.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "徐州狮子山汉兵马俑坑：幽暗展馆里一排排青灰陶俑肃立，步卒、骑吏、持弩者与牵马者列成森严阵列，坑道向远处延伸。"
+  },
+  {
+    "n": "ch12/j6, ch12/j7",
+    "slug": "xz-yunlong",
+    "source": "scripts/art-renderer/scenes/xz-yunlong.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "徐州云龙山放鹤亭暮色：亭中远眺云龙湖，湖面在暮色里摊成一片暗金，长云被风拉成条自西边压来，山下老巷升起炊烟。"
+  },
+  {
+    "n": "ch12/j8, ch12/j9, ch12/j10a, ch12/j10b, ch12/j10c, ch12/j11, ch12/j12, ch12/j13, ch12/j14",
+    "slug": "xz-finale",
+    "source": "scripts/art-renderer/scenes/xz-finale.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "金陵修复所的大画案合卷：十二段《江左风物图》在长案上一字排开，云锦包首与宋锦隔水熨平，卷尾半尺绢空着，笔蘸了墨停在绢上。"
   }
 ]
