@@ -3,11 +3,12 @@ import type { ReaderState } from '../engine/types'
 import { getHomeEntry } from './homeState'
 
 const base: ReaderState = {
-  storyId: 'shanhe',
+  storyId: 'jiangsu',
   chapter: 0,
   beatId: null,
   flags: [],
   log: [],
+  codex: [],
 }
 
 describe('getHomeEntry', () => {

@@ -1,6 +1,7 @@
 import type { Ending, Story } from '../stories/schema'
 import type { LogEntry } from '../engine/types'
 import { useEffect } from 'react'
+import { stripInline } from '../stories/schema'
 import { useLang } from './lang'
 
 interface Props {
@@ -39,7 +40,7 @@ export default function Recap({ story, log, ending, onBack }: Props) {
               {entries
                 .filter((e) => e.choiceText)
                 .map((e, i) => (
-                  <li key={i}>{tr(e.choiceText!)}</li>
+                  <li key={i}>{tr(stripInline(e.choiceText!))}</li>
                 ))}
             </ul>
           </section>

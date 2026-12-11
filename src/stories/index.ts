@@ -1,4 +1,4 @@
 import type { Story } from './schema'
-import { shanhe } from './shanhe'
+import { jiangsu } from './jiangsu'
 
-export const builtinStories: Story[] = [shanhe]
+export const builtinStories: Story[] = [jiangsu]

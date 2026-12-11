@@ -1,0 +1,354 @@
+[
+  {
+    "n": "ch01/b1, ch01/b2",
+    "slug": "jl-studio",
+    "source": "scripts/art-renderer/scenes/jl-studio.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "雨后的金陵古籍修复所：高窗下的长木案上摊开一卷残损的清代手卷，竹起子、软毛刷、骨刀排开，窗外湿梧桐叶落在灰墙上。"
+  },
+  {
+    "n": "ch01/b3, ch01/b4",
+    "slug": "jl-loom",
+    "source": "scripts/art-renderer/scenes/jl-loom.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "云锦作坊：巨大的大花楼木织机占满屋内，楼上拽花、楼下织造，暖光打在卷满金线织锦的卷轴上。"
+  },
+  {
+    "n": "ch01/b5",
+    "slug": "jl-wall",
+    "source": "scripts/art-renderer/scenes/jl-wall.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "黄昏的南京明城墙：带铭文的灰砖、雉堞向远处延伸，墙边梧桐与银杏转黄，青绿天空里升起一弯新月。"
+  },
+  {
+    "n": "ch01/b6",
+    "slug": "jl-qinhuai",
+    "source": "scripts/art-renderer/scenes/jl-qinhuai.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "秦淮河夜色：白墙黛瓦夹岸，各色纸灯连缀，画舫划过倒映灯影的暗水，岸上人只留背影、手持一封小信。"
+  },
+  {
+    "n": "ch01/b7",
+    "slug": "jl-gold",
+    "source": "scripts/art-renderer/scenes/jl-gold.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "金箔锻制案头：石砧上一叠金箔被重锤反复捶打，竹镊夹起薄如蝉翼的金页，灯光下泛起暖金微光。"
+  },
+  {
+    "n": "ch01/b8a, ch01/b8b",
+    "slug": "jl-note",
+    "source": "scripts/art-renderer/scenes/jl-note.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "夜里的修复案特写：一双手轻轻揭起旧裱的背纸，衬层里露出一枚无字的小纸签，窗外是雨后的梧桐。"
+  },
+  {
+    "n": "ch02/b1, ch02/b8",
+    "slug": "gs-pingjiang",
+    "source": "scripts/art-renderer/scenes/gs-pingjiang.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "烟雨平江路：白墙黛瓦夹岸的姑苏水巷，石桥横跨，细雨落在青石板与河面，远处水雾空濛。"
+  },
+  {
+    "n": "ch02/b2a, ch02/b2b, ch02/b3, ch02/b4a, ch02/b4b",
+    "slug": "gs-embroidery",
+    "source": "scripts/art-renderer/scenes/gs-embroidery.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "悬桥巷绣坊：窗光下的苏绣绷架，绷面上一幅未完工的花鸟，案头摆着劈好的细丝与绣针。"
+  },
+  {
+    "n": "ch02/b5",
+    "slug": "gs-garden",
+    "source": "scripts/art-renderer/scenes/gs-garden.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "姑苏园林：月洞门与漏窗借景，粉墙黛瓦、太湖石与芭蕉，雨意中一池碧水。"
+  },
+  {
+    "n": "ch02/b6",
+    "slug": "gs-songjin",
+    "source": "scripts/art-renderer/scenes/gs-songjin.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "姑苏双艺案头：半卷苏州宋锦与一方桃花坞梨木雕版并置，刻刀与墨刷散落，暖光斜照。"
+  },
+  {
+    "n": "ch02/b7",
+    "slug": "gs-kunqu",
+    "source": "scripts/art-renderer/scenes/gs-kunqu.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "夜雨中的平江古戏台：飞檐翘角下悬着成串灯笼，暖光映在湿亮的台前石板与河面，雨丝斜织。"
+  },
+  {
+    "n": "ch03/b1, ch03/b2a, ch03/b2b, ch03/b3",
+    "slug": "wx-huishan",
+    "source": "scripts/art-renderer/scenes/wx-huishan.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "晨雾里的惠山祠堂巷：粉墙根下晒着一排排泥坯，作坊门板卸了一半，屋内大缸里盛着黑得发亮的惠山黑泥，案上摊着《江左风物图》，暖灯映着未完工的泥人。"
+  },
+  {
+    "n": "ch03/b4",
+    "slug": "wx-zisha",
+    "source": "scripts/art-renderer/scenes/wx-zisha.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "宜兴丁蜀镇紫砂案头：木拍与泥片围成的身筒，脂泥接上的壶嘴壶把，牛角明针压出一层暗光；架上并排紫泥、朱泥、段泥三只壶，壶口升起一缕茶烟。"
+  },
+  {
+    "n": "ch03/b5",
+    "slug": "wx-taihu",
+    "source": "scripts/art-renderer/scenes/wx-taihu.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "薄雾中的太湖鼋头渚：灰白湖面铺开，远处三山仙岛只剩几笔淡影；长春桥横跨水面，半岛悬崖上立着飞檐古亭与灯塔，前景湖岸是瘦皱透漏的太湖石与探湖古松。"
+  },
+  {
+    "n": "ch03/b6, ch03/b7a, ch03/b7b",
+    "slug": "wx-xiju",
+    "source": "scripts/art-renderer/scenes/wx-xiju.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "夜里的清名桥古运河：石拱在灯影里弯成一道月，桥下是另一半倒影；岸边茶楼亮着灯，檐下悬着成串灯笼，暖光映在湿亮的石板与水面上。"
+  },
+  {
+    "n": "ch04/b1, ch04/b6, ch04/b7",
+    "slug": "cz-canal",
+    "source": "scripts/art-renderer/scenes/cz-canal.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "冬日午后的常州古运河：河面宽了些，青果巷的旧屋夹岸，城东天宁寺塔的灰色塔影立在远处，石桥与河埠头的石栏上摊着一卷残卷。"
+  },
+  {
+    "n": "ch04/b2, ch04/b3, ch04/b4",
+    "slug": "cz-shubi",
+    "source": "scripts/art-renderer/scenes/cz-shubi.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "篦箕巷梳篦作坊案头：窗光里挂着一排半成品，宽背木梳与密齿篦箕背上雕着缠枝莲并描了金；案上摆着毛竹片、黄杨木料、牛骨与刻刀。"
+  },
+  {
+    "n": "ch04/b5a, ch04/b5b",
+    "slug": "cz-mogu",
+    "source": "scripts/art-renderer/scenes/cz-mogu.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "青果巷画室的长案：铺着半张没骨牡丹，没有一根墨线，粉与紫的花瓣层层晕开、边缘化在水里；案头搁着笔洗、颜料碟与一枝蘸饱颜色的笔。"
+  },
+  {
+    "n": "ch05/b1, ch05/b2, ch05/b6",
+    "slug": "zj-xijindu",
+    "source": "scripts/art-renderer/scenes/zj-xijindu.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "暮雾中的西津渡老街：窄街两侧青砖墙，脚下石板被磨得发亮、缝里嵌着更旧的石条；街心立着覆钵式的昭关石塔，江雾从石阶一级级漫上来，远处渡口灯火初上。"
+  },
+  {
+    "n": "ch05/b3",
+    "slug": "zj-vinegar",
+    "source": "scripts/art-renderer/scenes/zj-vinegar.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "镇江旧醋坊的院子：几十口黑釉陶缸排成方阵，每口缸上扣着一顶竹斗笠；一口缸已掀开斗笠，缸内醅层由浅入深、黄褐到黑亮，旁边靠着一把木耙。"
+  },
+  {
+    "n": "ch05/b4, ch05/b5a, ch05/b5b, ch05/b5c",
+    "slug": "zj-jinshan",
+    "source": "scripts/art-renderer/scenes/zj-jinshan.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "米氏云山笔意的金山与长江：殿宇顺山势层层叠起把整座山包住，山顶慈寿塔七层八面、层层飞檐；江面阔得没有边，云雾从山腰涌出，对岸瓜洲只剩一抹淡影。"
+  },
+  {
+    "n": "ch06/b1, ch06/b2a, ch06/b2b, ch06/b2c, ch06/b8",
+    "slug": "yz-shouxihu",
+    "source": "scripts/art-renderer/scenes/yz-shouxihu.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "雾里的瘦西湖长堤春柳：五亭桥与白塔浮在一池碧水上，柳絮落水不沉，亭影被游船的橹搅成几截。"
+  },
+  {
+    "n": "ch06/b5",
+    "slug": "yz-diaoban",
+    "source": "scripts/art-renderer/scenes/yz-diaoban.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "广陵古籍刻印社案头：梨木雕版、棕刷与墨刷并置，版框栏线与花卉刻纹规整抽象，暖光斜照。"
+  },
+  {
+    "n": "ch06/b6, ch06/b7a, ch06/b7b, ch06/b7c",
+    "slug": "yz-lacquer",
+    "source": "scripts/art-renderer/scenes/yz-lacquer.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "扬州点螺漆器案头：黑漆地上嵌着虹彩夜光螺钿，漆盘与螺钿片在灯下泛起微光。"
+  },
+  {
+    "n": "ch06/b3, ch06/b4",
+    "slug": "yz-teahouse",
+    "source": "scripts/art-renderer/scenes/yz-teahouse.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "临水早茶社与评话案头：蒸笼、茶壶与一方醒木，窗外是扬州的柳与水，皮包水的慢时光。"
+  },
+  {
+    "n": "ch07/c1, ch07/c2, ch07/c8",
+    "slug": "tz-duotian",
+    "source": "scripts/art-renderer/scenes/tz-duotian.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "兴化千垛菜花与里下河水网：长条垛田一座座浮在水上，油菜花开成一片黄，窄水巷里小船正好能过。"
+  },
+  {
+    "n": "ch07/c3, ch07/c4a, ch07/c4b, ch07/c4c, ch07/c5",
+    "slug": "tz-huichuan",
+    "source": "scripts/art-renderer/scenes/tz-huichuan.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "溱潼会船老船厂与百篙争渡意象：修好补缝的船与刷过桐油的篙子排在岸上，十里溱湖水面开阔。"
+  },
+  {
+    "n": "ch07/c6, ch07/c7",
+    "slug": "tz-academy",
+    "source": "scripts/art-renderer/scenes/tz-academy.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "泰州安定书院与线装书案：雨后苍翠庭院里古柏、白墙青瓦回廊与青石水池，案上摊着一册线装书。"
+  },
+  {
+    "n": "ch08/d1, ch08/d2, ch08/d3",
+    "slug": "nt-lanyin",
+    "source": "scripts/art-renderer/scenes/nt-lanyin.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "南通蓝印花布晒布场与刮浆作坊：长架上垂着蓝得发黑的布，缸里染液黑得照不见底，案上摊着镂空油纸花版与豆粉石灰糊。"
+  },
+  {
+    "n": "ch08/d4, ch08/d5a, ch08/d5b, ch08/d5c, ch08/d6",
+    "slug": "nt-kite",
+    "source": "scripts/art-renderer/scenes/nt-kite.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "南通七星板鹞风筝工坊：六角七星板鹞与哨口，竹骨、彩绘绷面与放飞的线轴并置。"
+  },
+  {
+    "n": "ch08/d7, ch08/d8",
+    "slug": "nt-haohe",
+    "source": "scripts/art-renderer/scenes/nt-haohe.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "南通博物苑南馆与濠河晨光：近代第一城的江海晨色，中西合璧的旧馆舍临水而立。"
+  },
+  {
+    "n": "ch09/y1, ch09/y2",
+    "slug": "yc-salt",
+    "source": "scripts/art-renderer/scenes/yc-salt.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "范公堤与两淮海盐盐田：长堤老槐下敞着的浅池结着灰白盐壳，长柄木耙拢出小白堆，远处盐垛像一排白房子。"
+  },
+  {
+    "n": "ch09/y3, ch09/y4, ch09/y5a, ch09/y5b, ch09/y5c",
+    "slug": "yc-wetland",
+    "source": "scripts/art-renderer/scenes/yc-wetland.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "中国黄海湿地滩涂：红碱蓬铺向海面，潮沟像一株株生命之树在滩上分叉。"
+  },
+  {
+    "n": "ch09/y6, ch09/y7, ch09/y8",
+    "slug": "yc-crane",
+    "source": "scripts/art-renderer/scenes/yc-crane.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "晨雾芦苇荡与越冬丹顶鹤：工笔花鸟长卷，鹤影立在雾里的滩涂上。"
+  },
+  {
+    "n": "ch10/h1, ch10/h2",
+    "slug": "ha-caoyun",
+    "source": "scripts/art-renderer/scenes/ha-caoyun.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "河下古镇与总督漕运旧署：石板街、砖雕门楼与一排排磨得发亮的柱础，院门口旧木桌上摊着一卷水图。"
+  },
+  {
+    "n": "ch10/h3, ch10/h4, ch10/h5a, ch10/h5b, ch10/h5c, ch10/h6",
+    "slug": "ha-qingkou",
+    "source": "scripts/art-renderer/scenes/ha-qingkou.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "清口枢纽与洪泽湖条石大堤：条石垒成的长堤层层伸向远处，湖面与云气相接。"
+  },
+  {
+    "n": "ch10/h7, ch10/h8",
+    "slug": "ha-banquet",
+    "source": "scripts/art-renderer/scenes/ha-banquet.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "淮安河下食案：淮扬真味案头，青瓷碗盏与升起的热气。"
+  },
+  {
+    "n": "ch11/i1, ch11/i2, ch11/i3, ch11/i4a, ch11/i4b, ch11/i4c",
+    "slug": "hz-yuntai",
+    "source": "scripts/art-renderer/scenes/hz-yuntai.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "连云港云台山的云海与迎客松：青绿山体自海雾里层层抬起，山腰云气翻涌，崖畔一株迎客松探出，海退成陆的滩涂在山脚铺开。"
+  },
+  {
+    "n": "ch11/i5, ch11/i6",
+    "slug": "hz-xichu",
+    "source": "scripts/art-renderer/scenes/hz-xichu.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "宿迁项王故里的英风阁与千年古槐：重檐楼阁立在青砖院墙之内，院中一株数人合抱的古槐枝干虬曲如铁，暮色里楚风雄浑。"
+  },
+  {
+    "n": "ch11/i7, ch11/i8, ch11/i9",
+    "slug": "hz-cellar",
+    "source": "scripts/art-renderer/scenes/hz-cellar.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "宿迁百年酒坊的老窖池与古酒坛：深褐色的老窖泥池排开，池边堆着粮醅，墙边一排排封着泥口、贴着红纸年份的陶酒坛。"
+  },
+  {
+    "n": "ch12/j1, ch12/j2, ch12/j3, ch12/j4a, ch12/j4b, ch12/j4c",
+    "slug": "xz-huaxiang",
+    "source": "scripts/art-renderer/scenes/xz-huaxiang.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "徐州汉画像石拓片工坊：院中铺着一张张宣纸，纸上压着石头，石面上是车马出行与朱雀铺首的浅浮雕，拓包与棕刷搁在一旁。"
+  },
+  {
+    "n": "ch12/j5",
+    "slug": "xz-bingmayong",
+    "source": "scripts/art-renderer/scenes/xz-bingmayong.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "徐州狮子山汉兵马俑坑：幽暗展馆里一排排青灰陶俑肃立，步卒、骑吏、持弩者与牵马者列成森严阵列，坑道向远处延伸。"
+  },
+  {
+    "n": "ch12/j6, ch12/j7",
+    "slug": "xz-yunlong",
+    "source": "scripts/art-renderer/scenes/xz-yunlong.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "徐州云龙山放鹤亭暮色：亭中远眺云龙湖，湖面在暮色里摊成一片暗金，长云被风拉成条自西边压来，山下老巷升起炊烟。"
+  },
+  {
+    "n": "ch12/j8, ch12/j9, ch12/j10a, ch12/j10b, ch12/j10c, ch12/j11, ch12/j12, ch12/j13, ch12/j14",
+    "slug": "xz-finale",
+    "source": "scripts/art-renderer/scenes/xz-finale.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "金陵修复所的大画案合卷：十二段《江左风物图》在长案上一字排开，云锦包首与宋锦隔水熨平，卷尾半尺绢空着，笔蘸了墨停在绢上。"
+  }
+]

@@ -3,6 +3,8 @@ import type { Story } from '../stories/schema'
 import type { ReaderState } from '../engine/types'
 import { currentBeat } from '../engine/reader'
 import { artUrl } from './art'
+import { coverUrl } from './assets'
+import Inline from './Inline'
 import { useLang } from './lang'
 
 // 影像层：画册式翻页——旧图保持到新图解码完成后瞬时硬切，无空窗无叠影无暗场；
@@ -42,6 +44,8 @@ interface Props {
   // 览图模式：隐去文字浮层纯赏画面，再点返回文字
   artOnly: boolean
   canGoBack: boolean
+  paused: boolean // 风物笺抽屉 / 地图打开时，不响应全局键
+  onCodex: (id: string) => void
   onToggleArt: () => void
   onChoose: (index: number) => void
   onAdvance: () => void
@@ -49,9 +53,9 @@ interface Props {
   onBack: () => void
 }
 
-const HINT_KEY = 'floating-life:hinted'
+const HINT_KEY = 'jiangzuo:hinted'
 
-export default function Reader({ story, state, reaction, artOnly, canGoBack, onToggleArt, onChoose, onAdvance, onBack }: Props) {
+export default function Reader({ story, state, reaction, artOnly, canGoBack, paused, onCodex, onToggleArt, onChoose, onAdvance, onBack }: Props) {
   const { tr } = useLang()
   const chapter = story.chapters[state.chapter]
   const beat = currentBeat(story, state)
@@ -63,11 +67,19 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, onT
   }, [state.chapter, state.beatId, reaction, artOnly])
 
   // 首次操作提示：初次进入正文出现，一翻页或 10 秒后收起，之后不再打扰
-  const [showHint, setShowHint] = useState(() => !localStorage.getItem(HINT_KEY))
+  const [showHint, setShowHint] = useState(() => {
+    try {
+      return !localStorage.getItem(HINT_KEY)
+    } catch {
+      return true
+    }
+  })
   useEffect(() => {
     if (!showHint) return
     const done = () => {
-      localStorage.setItem(HINT_KEY, '1')
+      try {
+        localStorage.setItem(HINT_KEY, '1')
+      } catch { /* 无存储时仅本次会话生效 */ }
       setShowHint(false)
     }
     const t = setTimeout(done, 10000)
@@ -76,6 +88,7 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, onT
   }, [state.beatId, showHint])
 
   useEffect(() => {
+    if (paused) return
     const onKey = (e: KeyboardEvent) => {
       // 焦点停在按钮/链接上时，空格与回车交给浏览器原生激活，别把「出处」链接的
       // 回车、或键盘用户选中的选项，抢成全局推进/随机选择
@@ -111,10 +124,10 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, onT
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [canAdvance, artOnly, beat, onAdvance, onToggleArt, onChoose, onBack])
+  }, [canAdvance, artOnly, beat, onAdvance, onToggleArt, onChoose, onBack, paused])
 
   // 真实照片拍（beat.photo，档案照片+出处署名）优先于版画插画（beat.art）
-  const photoUrl = beat.photo ? `${import.meta.env.BASE_URL}covers/${beat.photo.file}` : undefined
+  const photoUrl = beat.photo ? coverUrl(beat.photo.file) : undefined
   const img = photoUrl ?? (beat.art ? artUrl(beat.art) : undefined)
   // 当前这幅是版画插画（而非档案照片）——竖屏看全图时按插画的比例整幅显示
   const isArt = !photoUrl && !!beat.art
@@ -131,7 +144,7 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, onT
       const nb = ch.beats.find((b) => b.id === to)
       if (!nb) continue
       const u = nb.photo
-        ? `${import.meta.env.BASE_URL}covers/${nb.photo.file}`
+        ? coverUrl(nb.photo.file)
         : nb.art
           ? artUrl(nb.art)
           : undefined
@@ -183,7 +196,7 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, onT
   )
   // 触屏没有 ← 键，给一页一枚实体回退钮（览图模式只留「返回」，不叠两个返回）
   const backBtn = canGoBack && (
-    <button className="reader-back" onClick={onBack} aria-label={tr('回退上一页')} title={tr('回退上一页')}>
+    <button className="reader-back" data-sfx="page" onClick={onBack} aria-label={tr('回退上一页')} title={tr('回退上一页')}>
       ←
     </button>
   )
@@ -200,9 +213,9 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, onT
           <p className="reader-reaction-choice">
             {tr('你的选择')} · {tr(reaction.choiceText)}
           </p>
-          {tr(reaction.text)}
+          <Inline text={reaction.text} opened={state.codex} onCodex={onCodex} />
         </article>
-        <button className="reader-continue" onClick={onAdvance}>
+        <button className="reader-continue" data-sfx="page" onClick={onAdvance}>
           {tr('继续')} ▸
         </button>
         {viewBtn}
@@ -224,7 +237,7 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, onT
             ◈ {tr('回响')} —— {tr(beat.echo)}
           </p>
         )}
-        {tr(beat.narrative)}
+        <Inline text={beat.narrative} opened={state.codex} onCodex={onCodex} />
         {beat.source && (
           <p className="reader-source">
             ◈{' '}
@@ -245,13 +258,13 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, onT
           ))}
         </div>
       ) : (
-        <button className="reader-continue" onClick={onAdvance}>
+        <button className="reader-continue" data-sfx="page" onClick={onAdvance}>
           {tr('继续')} ▸
         </button>
       )}
       {viewBtn}
       {photoCredit}
-      {showHint && (
+      {showHint && !beat.choices && (
         <p className="reader-hint">{tr('空格或点击画面继续 · ← 回退 · 到选择点空格会替你选一项')}</p>
       )}
     </main>

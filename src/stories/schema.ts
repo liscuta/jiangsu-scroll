@@ -42,12 +42,25 @@ const beatSchema = z.object({
   next: nextRefSchema.optional(),
 })
 
+// 地域主题：进入章节时平滑过渡 CSS 变量与氛围粒子
+export const REGIONS = ['jinling', 'wuyun', 'huaiyang', 'chuhan'] as const
+export const ATMOSPHERES = ['none', 'rain', 'mist', 'petals', 'leaves', 'lanterns', 'snow', 'dust'] as const
+const themeSchema = z.object({
+  region: z.enum(REGIONS),
+  city: z.string().min(1),
+  accent: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'accent 须为 #rrggbb'),
+  tint: z.string().optional(),
+  atmosphere: z.enum(ATMOSPHERES).default('none'),
+  sealText: z.string().min(1).max(4),
+})
+
 const chapterSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
   era: z.string().optional(), // 年代戳（如「1931」）——卷首时间轴与章封眉标用
   epigraph: z.string().optional(), // 章引
-  historyNote: z.string().optional(), // 史实注：本章的真实底本与出处线索
+  note: z.string().optional(), // 风物注：本章的真实底本与出处线索
+  theme: themeSchema.optional(), // 地域主题：主色 / 氛围 / 印文
   art: z.string().optional(), // 章封影像文件名（public/covers/<art>，含扩展名）；历史题材用真实档案照片
   artCredit: z.string().optional(), // 影像来源署名（如「日军入沈阳，1931 · Wikimedia Commons · 公有领域」）
   // 影像志补充照片（不上章封，仅在卷末影像志陈列）：public/covers/<file> + 出处署名
@@ -56,6 +69,21 @@ const chapterSchema = z.object({
   sound: z.string().optional(),
   entry: z.string().min(1),
   beats: z.array(beatSchema).min(1),
+})
+
+// 苏韵风物笺词条：正文里以 [[id|显示文字]] 触发
+export const CODEX_CATEGORIES = ['craft', 'opera', 'cuisine', 'architecture', 'history', 'nature'] as const
+export const codexEntrySchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  subtitle: z.string().optional(),
+  category: z.enum(CODEX_CATEGORIES),
+  city: z.string().min(1),
+  summary: z.string().min(1),
+  highlight: z.string().optional(),
+  image: z.object({ file: z.string().min(1), credit: z.string().min(1), url: z.string().optional() }).optional(),
+  audioClip: z.object({ file: z.string().min(1), label: z.string().min(1), credit: z.string().min(1) }).optional(),
+  sourceUrl: z.string().optional(),
 })
 
 const endingSchema = z.object({
@@ -68,16 +96,62 @@ const endingSchema = z.object({
   photo: z.object({ file: z.string().min(1), credit: z.string().min(1), url: z.string().optional() }).optional(),
 })
 
+// 行内风物笺标记：[[codexId|显示文字]]
+export type InlinePart = string | { id: string; text: string }
+const INLINE_RE = /\[\[([^\]|]+)\|([^\]]+)\]\]/g
+export function parseInline(text: string): InlinePart[] {
+  const out: InlinePart[] = []
+  let last = 0
+  for (const m of text.matchAll(INLINE_RE)) {
+    if (m.index! > last) out.push(text.slice(last, m.index))
+    out.push({ id: m[1].trim(), text: m[2] })
+    last = m.index! + m[0].length
+  }
+  if (last < text.length) out.push(text.slice(last))
+  return out
+}
+// 去掉标记只留显示文字（纯文本场景，如回顾页）
+export const stripInline = (text: string): string => text.replace(INLINE_RE, '$2')
+
 export const storySchema = z
   .object({
     id: z.string().min(1),
     title: z.string().min(1),
     tagline: z.string().min(1),
     cover: z.string().optional(),
+    codex: z.array(codexEntrySchema).default([]),
     chapters: z.array(chapterSchema).min(1),
     endings: z.array(endingSchema).min(1),
   })
   .superRefine((story, ctx) => {
+    // 风物笺 id 不得重复；正文标记必须指向存在的词条
+    const codexIds = new Set<string>()
+    story.codex.forEach((c, i) => {
+      if (codexIds.has(c.id)) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['codex', i, 'id'], message: `codex id "${c.id}" 重复` })
+      }
+      codexIds.add(c.id)
+    })
+    const checkInline = (text: string | undefined, path: (string | number)[]) => {
+      if (!text) return
+      for (const p of parseInline(text)) {
+        if (typeof p !== 'string' && !codexIds.has(p.id)) {
+          ctx.addIssue({ code: z.ZodIssueCode.custom, path, message: `风物笺引用了不存在的词条 "${p.id}"` })
+        }
+      }
+    }
+    story.chapters.forEach((ch, ci) => {
+      checkInline(ch.epigraph, ['chapters', ci, 'epigraph'])
+      checkInline(ch.note, ['chapters', ci, 'note'])
+      ch.beats.forEach((b, bi) => {
+        checkInline(b.narrative, ['chapters', ci, 'beats', bi, 'narrative'])
+        checkInline(b.echo, ['chapters', ci, 'beats', bi, 'echo'])
+        b.choices?.forEach((c, k) => {
+          checkInline(c.text, ['chapters', ci, 'beats', bi, 'choices', k, 'text'])
+          checkInline(c.reaction, ['chapters', ci, 'beats', bi, 'choices', k, 'reaction'])
+        })
+      })
+    })
     // 章节 id 不得重复
     const seenChapterIds = new Set<string>()
     story.chapters.forEach((ch, ci) => {
@@ -200,3 +274,5 @@ export type Beat = Chapter['beats'][number]
 export type Choice = NonNullable<Beat['choices']>[number]
 export type NextRef = NonNullable<Beat['next']>
 export type Ending = Story['endings'][number]
+export type CodexEntry = Story['codex'][number]
+export type Theme = NonNullable<Chapter['theme']>

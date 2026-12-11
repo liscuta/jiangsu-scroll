@@ -1,15 +1,17 @@
 {
-  "name": "shanhe-14",
-  "version": "1.0.0",
-  "description": "山河十四年 · This Land, Fourteen Years — 据史实与亲历记载改编的互动叙事（引擎：浮生长卷 floating-life）",
-  "author": "rockbenben",
+  "name": "jiangsu-scroll",
+  "version": "0.1.0",
+  "description": "江左补卷录 — 以江苏十三城风物为经纬的互动叙事（引擎：浮生长卷 v2）",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "audit": "tsx scripts/audit-assets.mts",
+    "build:single": "node scripts/build-single-html.mjs",
+    "render:art": "node scripts/art-renderer/render.mjs"
   },
   "dependencies": {
     "opencc-js": "^1.4.2",
@@ -18,9 +20,11 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "tsx": "^4.19.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.5",
     "vitest": "^5.0.5"

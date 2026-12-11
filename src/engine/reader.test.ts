@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { demoStory } from './fixtures'
-import { advance, choose, currentBeat, enterChapter, startStory } from './reader'
+import { advance, choose, currentBeat, enterChapter, openCodex, startStory } from './reader'
 
 describe('reader', () => {
   it('startStory 停在第一章封面', () => {
@@ -42,5 +42,13 @@ describe('reader', () => {
     const st = enterChapter(demoStory, startStory(demoStory))
     expect(() => advance(demoStory, st)).toThrow()
     expect(() => choose(demoStory, st, 9)).toThrow()
+  })
+  it('openCodex 去重追加且不改其余状态', () => {
+    const st = startStory(demoStory)
+    const a = openCodex(st, 'yunjin')
+    expect(a.codex).toEqual(['yunjin'])
+    expect(openCodex(a, 'yunjin')).toBe(a)
+    expect(openCodex(a, 'jinbo').codex).toEqual(['yunjin', 'jinbo'])
+    expect(a.beatId).toBe(st.beatId)
   })
 })

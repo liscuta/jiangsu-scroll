@@ -4,7 +4,7 @@ import { resolveEnding } from './finale'
 import type { ReaderState } from './types'
 
 export function startStory(story: Story): ReaderState {
-  return { storyId: story.id, chapter: 0, beatId: null, flags: [], log: [] }
+  return { storyId: story.id, chapter: 0, beatId: null, flags: [], log: [], codex: [] }
 }
 
 export function enterChapter(story: Story, st: ReaderState): ReaderState {
@@ -44,4 +44,10 @@ export function choose(story: Story, st: ReaderState, index: number): ReaderStat
   const flags = choice.set ? [...new Set([...st.flags, ...choice.set])] : st.flags
   const log = [...st.log, { chapter: st.chapter, beatId: beat.id, choiceText: choice.text }]
   return goto(story, { ...st, flags, log }, choice.to)
+}
+
+// 翻阅风物笺：去重追加，不触碰其余状态（不入回退栈）
+export function openCodex(st: ReaderState, id: string): ReaderState {
+  if (st.codex.includes(id)) return st
+  return { ...st, codex: [...st.codex, id] }
 }

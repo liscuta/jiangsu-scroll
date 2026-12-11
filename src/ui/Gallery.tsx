@@ -1,13 +1,14 @@
 import type { Story } from '../stories/schema'
 import { useEffect } from 'react'
 import { useLang } from './lang'
+import { coverUrl } from './assets'
 
 interface Props {
   story: Story
   onBack: () => void
 }
 
-// 卷末影像志：十二章章封所用历史档案照片的小影像馆——图、章题、出处一体呈现
+// 风物影像：章封影像与风物笺配图的小影像馆——图、题、出处一体呈现
 export default function Gallery({ story, onBack }: Props) {
   const { tr } = useLang()
   useEffect(() => {
@@ -22,14 +23,14 @@ export default function Gallery({ story, onBack }: Props) {
       <button className="reader-back" onClick={onBack} aria-label={tr('返回')} title={tr('返回')}>
         ←
       </button>
-      <h2>{tr('历史影像')} · {tr(story.title)}</h2>
+      <h2>{tr('风物影像')} · {tr(story.title)}</h2>
       <p className="gallery-sub">
-        {tr('各章章封影像均取自公有领域档案（Wikimedia Commons 等），出处随图注明。')}
+        {tr('章封与风物笺配图取自 Wikimedia Commons 等自由许可来源，或标明为 AI 示意图；出处随图注明。')}
       </p>
       {story.chapters.map((ch, i) => (
         <figure key={ch.id} className="gallery-item">
           {ch.art ? (
-            <img src={`${import.meta.env.BASE_URL}covers/${ch.art}`} alt="" loading="lazy" />
+            <img src={coverUrl(ch.art)} alt="" loading="lazy" />
           ) : (
             <div className="gallery-empty">{tr('影像从缺')}</div>
           )}
@@ -57,13 +58,25 @@ export default function Gallery({ story, onBack }: Props) {
             }
             return items.map((ex) => (
               <div key={ex.file} className="gallery-extra">
-                <img src={`${import.meta.env.BASE_URL}covers/${ex.file}`} alt="" loading="lazy" />
+                <img src={coverUrl(ex.file)} alt="" loading="lazy" />
                 <span className="gallery-credit">{tr(ex.credit)}</span>
               </div>
             ))
           })()}
         </figure>
       ))}
+      {story.codex.some((c) => c.image) && (
+        <section>
+          <h3>{tr('风物笺配图')}</h3>
+          {story.codex.filter((c) => c.image).map((c) => (
+            <div key={c.id} className="gallery-extra">
+              <img src={coverUrl(c.image!.file)} alt={tr(c.title)} loading="lazy" />
+              <span className="gallery-title">{tr(c.title)}</span>
+              <span className="gallery-credit">{tr(c.image!.credit)}</span>
+            </div>
+          ))}
+        </section>
+      )}
       <button onClick={onBack}>{tr('返回')}</button>
     </main>
   )

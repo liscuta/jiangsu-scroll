@@ -13,9 +13,13 @@ beforeEach(() => {
   } as Storage
 })
 
-const st: ReaderState = { storyId: 'demo', chapter: 1, beatId: 'b2', flags: ['左'], log: [] }
+const st: ReaderState = { storyId: 'demo', chapter: 1, beatId: 'b2', flags: ['左'], log: [], codex: [] }
 
 describe('storage', () => {
+  it('旧档缺 codex 时补 []', () => {
+    store.set('jiangzuo:save:demo', JSON.stringify({ v: 1, st: { storyId: 'demo', chapter: 0, beatId: null, flags: [], log: [], codex: [] } }))
+    expect(loadProgress('demo')?.codex).toEqual([])
+  })
   it('存后可读回', () => {
     saveProgress(st)
     expect(loadProgress('demo')).toEqual(st)
@@ -24,7 +28,7 @@ describe('storage', () => {
     expect(loadProgress('nope')).toBeNull()
   })
   it('损坏 JSON 返回 null', () => {
-    store.set('floating-life:save:demo', '{oops')
+    store.set('jiangzuo:save:demo', '{oops')
     expect(loadProgress('demo')).toBeNull()
   })
   it('clear 后读不到', () => {
@@ -33,18 +37,18 @@ describe('storage', () => {
     expect(loadProgress('demo')).toBeNull()
   })
   it('存档 storyId 与请求不符返回 null', () => {
-    store.set('floating-life:save:other', JSON.stringify({ v: 1, st }))
+    store.set('jiangzuo:save:other', JSON.stringify({ v: 1, st }))
     expect(loadProgress('other')).toBeNull()
   })
 })
 
 describe('validProgress', () => {
   it('chapter 越界返回 null', () => {
-    const bad: ReaderState = { storyId: 'demo', chapter: 99, beatId: null, flags: [], log: [] }
+    const bad: ReaderState = { storyId: 'demo', chapter: 99, beatId: null, flags: [], log: [], codex: [] }
     expect(validProgress(demoStory, bad)).toBeNull()
   })
   it('beatId 在当前章已不存在时返回 null', () => {
-    const bad: ReaderState = { storyId: 'demo', chapter: 0, beatId: 'ghost', flags: [], log: [] }
+    const bad: ReaderState = { storyId: 'demo', chapter: 0, beatId: 'ghost', flags: [], log: [], codex: [] }
     expect(validProgress(demoStory, bad)).toBeNull()
   })
   it('ended.endingId 已不存在时返回 null', () => {
@@ -54,12 +58,13 @@ describe('validProgress', () => {
       beatId: null,
       flags: [],
       log: [],
+      codex: [],
       ended: { endingId: 'ghost' },
     }
     expect(validProgress(demoStory, bad)).toBeNull()
   })
   it('完好的存档原样返回', () => {
-    const ok: ReaderState = { storyId: 'demo', chapter: 0, beatId: 'b2', flags: ['左'], log: [] }
+    const ok: ReaderState = { storyId: 'demo', chapter: 0, beatId: 'b2', flags: ['左'], log: [], codex: [] }
     expect(validProgress(demoStory, ok)).toEqual(ok)
   })
   it('null 输入返回 null', () => {

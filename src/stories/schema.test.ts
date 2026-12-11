@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { storySchema } from './schema'
+import { parseInline, stripInline, storySchema } from './schema'
 
 const validStory = {
   id: 'demo',
@@ -85,5 +85,33 @@ describe('storySchema', () => {
     const s = clone()
     s.endings.push({ id: 'e-left', title: '另一个左途', epilogue: '重复的结局。' })
     expect(() => storySchema.parse(s)).toThrow(/重复/)
+  })
+
+  it('parseInline 切出风物笺标记', () => {
+    expect(parseInline('先看[[yunjin|云锦]]再说')).toEqual(['先看', { id: 'yunjin', text: '云锦' }, '再说'])
+    expect(parseInline('无标记')).toEqual(['无标记'])
+    expect(stripInline('看[[yunjin|云锦]]')).toBe('看云锦')
+  })
+  it('正文引用不存在的风物笺被拒', () => {
+    const s = clone()
+    s.chapters[0].beats[0].narrative = '看[[ghost|鬼]]。'
+    expect(() => storySchema.parse(s)).toThrow(/ghost/)
+  })
+  it('风物笺 id 重复被拒', () => {
+    const s = clone() as Record<string, unknown>
+    const e = { id: 'a', title: 'A', category: 'craft', city: '南京', summary: 's' }
+    s.codex = [e, e]
+    expect(() => storySchema.parse(s)).toThrow(/codex id/)
+  })
+  it('合法风物笺引用通过', () => {
+    const s = clone() as Record<string, unknown>
+    s.codex = [{ id: 'a', title: 'A', category: 'craft', city: '南京', summary: 's' }]
+    ;((s.chapters as { beats: { narrative: string }[] }[])[0].beats[0]).narrative = '看[[a|甲]]。'
+    expect(() => storySchema.parse(s)).not.toThrow()
+  })
+  it('theme 的 accent 必须是 #rrggbb', () => {
+    const s = clone() as Record<string, unknown>
+    ;((s.chapters as { theme?: unknown }[])[0]).theme = { region: 'jinling', city: '南京', accent: 'red', sealText: '金陵' }
+    expect(() => storySchema.parse(s)).toThrow(/accent/)
   })
 })

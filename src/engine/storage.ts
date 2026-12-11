@@ -1,7 +1,7 @@
 import type { Story } from '../stories/schema'
 import type { ReaderState } from './types'
 
-const key = (storyId: string) => `floating-life:save:${storyId}`
+const key = (storyId: string) => `jiangzuo:save:${storyId}`
 
 export function saveProgress(st: ReaderState): void {
   try {
@@ -16,7 +16,8 @@ export function loadProgress(storyId: string): ReaderState | null {
     const raw = localStorage.getItem(key(storyId))
     if (!raw) return null
     const data = JSON.parse(raw) as { v: number; st: ReaderState }
-    return data.v === 1 && data.st?.storyId === storyId ? data.st : null
+    // 旧档可能缺 codex：补空数组
+    return data.v === 1 && data.st?.storyId === storyId ? { ...data.st, codex: data.st.codex ?? [] } : null
   } catch {
     return null
   }

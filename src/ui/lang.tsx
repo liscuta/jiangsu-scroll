@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 // 简繁切换：偏好持久化；繁体转换器（opencc）按需动态加载，简体模式零开销
 type Mode = 's' | 't'
-const KEY = 'floating-life:lang'
+const KEY = 'jiangzuo:lang'
 
 const LangCtx = createContext<{ mode: Mode; toggle: () => void; tr: (s: string) => string }>({
   mode: 's',

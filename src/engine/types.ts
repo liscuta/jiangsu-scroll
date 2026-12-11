@@ -11,5 +11,6 @@ export interface ReaderState {
   beatId: string | null
   flags: string[]
   log: LogEntry[]
+  codex: string[] // 已翻阅的风物笺 id
   ended?: { endingId: string }
 }
