@@ -651,6 +651,10 @@ function drawFooter(ctx: Ctx, d: PosterData, t: (s: string) => string): void {
   ctx.fillStyle = DIM
   ctx.font = `400 23px ${SERIF}`
   spacedText(ctx, `${t('生成于')} ${d.dateLabel ?? todayLabel()}`, 600, 2008, 3, 'center')
+  // 落款下方一行细字：制作与开源致谢标识（居中，避开四角回纹与内框）
+  ctx.fillStyle = 'rgba(122, 111, 95, 0.85)'
+  ctx.font = `400 20px ${SERIF}`
+  spacedText(ctx, t('MiniMax M4 纯代码生成渲染 · 架构致谢 rockbenben/shanhe-14'), 600, 2038, 1.5, 'center')
   ctx.restore()
 }
 

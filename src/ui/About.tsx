@@ -45,7 +45,7 @@ export default function About({ onBack }: Props) {
       <section>
         <h3>{tr('如何用 AI 共创')}</h3>
         <p>
-          {tr('本作由人与 AI 协作完成：框架与叙事编排由 AI 起草、人工定夺；风物事实经 AI 检索核对后落笔并附出处。叙事插画（及金箔示意图）由 MiniMax-M4 编写纯 Canvas 2D 程序化青绿工笔代码离线渲染而成，源码留存于 scripts/art-renderer/，未使用任何 AI 生图模型；实拍影像取自 Wikimedia Commons 并由人工核验许可；背景音乐为江南传统名曲——古琴《醉渔唱晚》的真人演奏录音（Wikimedia Commons，CC BY-SA 3.0），经 ffmpeg 裁切、柔化与响度标准化；翻书声取自公有领域真实录音，点击声由 numpy + scipy 物理建模合成。AI 负责广度与速度，人负责判断与取舍。')}
+          {tr('本作由人与 AI 协作完成：框架与叙事编排由 AI 起草、人工定夺；风物事实经 AI 检索核对后落笔并附出处。全本 12 章覆盖江苏 13 市，44 张 2880×1620 新中式青绿工笔叙事插画与 5 张风物示意图，均由 MiniMax M4 编写纯 Canvas 2D JavaScript 代码离线渲染而成（源码存于 scripts/art-renderer/，执行 npm run render:art 可复现每一帧），全程未调用任何 AI 生图或视频生成模型。AI 负责广度与速度，人负责判断与取舍。')}
         </p>
       </section>
 
@@ -59,7 +59,16 @@ export default function About({ onBack }: Props) {
       <section>
         <h3>{tr('影像与版权')}</h3>
         <p>
-          {tr('实拍影像取自 Wikimedia Commons 的 CC0、公有领域与 CC BY / CC BY-SA 许可作品，作者与许可随图注明，并汇总于 public/covers/CREDITS.md；背景音乐为江南传统名曲古琴《醉渔唱晚》（CC BY-SA 3.0）节选，翻书声取自公有领域真实录音，点击声为本作程序化合成。')}
+          {tr('45 条风物笺中 40 张实拍/文物取自 Wikimedia Commons（CC0 / 公有领域 / CC BY / CC BY-SA），作者与许可随图注明，并汇总于 public/covers/CREDITS.md。8 首真人演奏的公版 / CC 传统名曲 BGM——古琴《醉渔唱晚》《阳关三叠》《平沙落雁》、二胡《二泉映月》《江河水》、丝竹《雨打芭蕉》《连环扣》与古陶埙独奏——经 scripts/build-audio.py 响度标准化；翻书声取自公有领域真实录音，点击声由物理建模合成。')}
+        </p>
+      </section>
+
+      <section>
+        <h3>{tr('开源参考与致谢')}</h3>
+        <p>
+          {tr('本作的互动阅读引擎骨架与克制叙事美学，参考并 Fork 自开源项目 ')}
+          <a href="https://github.com/rockbenben/shanhe-14" target="_blank" rel="noopener noreferrer">rockbenben/shanhe-14（《山河十四年》）</a>
+          {tr('，在其之上原创开发了江苏十三城 12 章全新剧情、四大文脉动态主题、行内风物笺抽屉、江苏水脉图、粒子氛围、纯代码青绿工笔渲染器、多曲目江南 BGM、客户端高清游历海报与单文件离线打包。')}
         </p>
       </section>
 

@@ -74,12 +74,29 @@ a { color: inherit; }
 .home--photo .story-actions button:hover { background: #f0ead9; color: #1a150e; }
 .home--photo .story-actions button.story-primary { background: #f0ead9; color: #1a150e; }
 .home--photo .story-actions button.story-primary:hover { background: #fff; }
+.home-foot {
+  position: fixed; left: 0; right: 0; bottom: 10px; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 0 16px; pointer-events: none;
+}
 .home-about {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: 22px; background: none; border: none; padding: 6px 12px;
+  position: static; transform: none; background: none; border: none; padding: 6px 12px; pointer-events: auto;
   font-size: 0.8rem; letter-spacing: 0.15em; color: rgba(240, 234, 217, 0.6); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
 }
 .home-about:hover { background: none; color: rgba(240, 234, 217, 0.95); }
+/* 制作品牌角标：深色半透明 + 微金描边，高对比但不夺主 */
+.home-badge {
+  margin: 0; max-width: min(52em, 100%); text-align: center; pointer-events: auto;
+  font-size: 0.68rem; line-height: 1.7; letter-spacing: 0.06em; color: rgba(246, 240, 224, 0.92);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  padding: 3px 14px; border-radius: 2px; background: rgba(20, 16, 10, 0.46);
+  border: 1px solid rgba(232, 200, 138, 0.3);
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+}
+.home-badge a { color: #ecd09a; text-decoration: underline dotted; text-underline-offset: 3px; pointer-events: auto; }
+.home-badge a:hover { color: #fff; text-decoration: underline; }
 @media (max-width: 720px) {
+  .home-foot { bottom: 8px; padding: 0 10px; }
+  .home-badge { font-size: 0.6rem; letter-spacing: 0.03em; padding: 3px 10px; }
   .home-title--spine { writing-mode: horizontal-tb; font-size: 2rem; letter-spacing: 0.25em; }
   .home-slice-poem { display: none; }
   .home-slice-city { top: 120px; }
@@ -320,6 +337,8 @@ a { color: inherit; }
 .about-thesis span { display: block; margin-top: 10px; font-size: 0.95rem; color: var(--dim); line-height: 2; }
 .about h3 { font-size: 0.95rem; letter-spacing: 0.15em; color: var(--seal); margin: 30px 0 10px; }
 .about p { line-height: 2; margin: 8px 0; font-size: 0.95rem; }
+.about p a { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-color: var(--accent); }
+.about p a:hover { color: var(--seal); text-decoration: underline; }
 .about-back { margin-top: 36px; padding: 10px 32px; }
 .gallery, .codexbook { gap: 20px; max-width: 760px; padding-top: 64px; }
 .gallery h2, .codexbook h2 { margin: 0; letter-spacing: 0.1em; }

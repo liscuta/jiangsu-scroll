@@ -7,3 +7,6 @@ docs/superpowers/
 .DS_Store
 dist-single/
 .tmp-single-build/
+
+# 促销高清大图（体积大，不入库）
+promo-assets/

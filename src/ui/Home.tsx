@@ -62,7 +62,13 @@ export default function Home({ stories, onStart, onContinue, onAbout }: {
           </div>
         </section>
       )}
-      <button className="home-about" onClick={onAbout}>{tr('关于本作')}</button>
+      <div className="home-foot">
+        <button className="home-about" onClick={onAbout}>{tr('关于本作')}</button>
+        <p className="home-badge">
+          {tr('核心代码与 44 张青绿工笔插画由 MiniMax M4 纯代码生成渲染 · 架构致谢开源项目 ')}
+          <a href="https://github.com/rockbenben/shanhe-14" target="_blank" rel="noopener noreferrer">rockbenben/shanhe-14</a>
+        </p>
+      </div>
     </main>
   )
 }
