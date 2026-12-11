@@ -6,4 +6,6 @@ const files = import.meta.glob('../assets/art/*.{webp,png,jpg}', {
   import: 'default',
 }) as Record<string, string>
 
-export const artUrl = (slug: string): string | undefined => files[`../assets/art/${slug}.webp`] ?? files[`../assets/art/${slug}.png`] ?? files[`../assets/art/${slug}.jpg`]
+import { singleArtUrl } from './assets'
+
+export const artUrl = (slug: string): string | undefined => singleArtUrl(slug) ?? files[`../assets/art/${slug}.webp`] ?? files[`../assets/art/${slug}.png`] ?? files[`../assets/art/${slug}.jpg`]

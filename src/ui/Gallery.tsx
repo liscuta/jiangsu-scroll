@@ -1,6 +1,7 @@
 import type { Story } from '../stories/schema'
 import { useEffect } from 'react'
 import { useLang } from './lang'
+import { coverUrl } from './assets'
 
 interface Props {
   story: Story
@@ -29,7 +30,7 @@ export default function Gallery({ story, onBack }: Props) {
       {story.chapters.map((ch, i) => (
         <figure key={ch.id} className="gallery-item">
           {ch.art ? (
-            <img src={`${import.meta.env.BASE_URL}covers/${ch.art}`} alt="" loading="lazy" />
+            <img src={coverUrl(ch.art)} alt="" loading="lazy" />
           ) : (
             <div className="gallery-empty">{tr('影像从缺')}</div>
           )}
@@ -57,7 +58,7 @@ export default function Gallery({ story, onBack }: Props) {
             }
             return items.map((ex) => (
               <div key={ex.file} className="gallery-extra">
-                <img src={`${import.meta.env.BASE_URL}covers/${ex.file}`} alt="" loading="lazy" />
+                <img src={coverUrl(ex.file)} alt="" loading="lazy" />
                 <span className="gallery-credit">{tr(ex.credit)}</span>
               </div>
             ))
@@ -69,7 +70,7 @@ export default function Gallery({ story, onBack }: Props) {
           <h3>{tr('风物笺配图')}</h3>
           {story.codex.filter((c) => c.image).map((c) => (
             <div key={c.id} className="gallery-extra">
-              <img src={`${import.meta.env.BASE_URL}covers/${c.image!.file}`} alt={tr(c.title)} loading="lazy" />
+              <img src={coverUrl(c.image!.file)} alt={tr(c.title)} loading="lazy" />
               <span className="gallery-title">{tr(c.title)}</span>
               <span className="gallery-credit">{tr(c.image!.credit)}</span>
             </div>

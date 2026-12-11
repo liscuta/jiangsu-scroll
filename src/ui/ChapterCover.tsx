@@ -5,6 +5,7 @@ import { REGION_LABEL } from '../data/route'
 import Inline from './Inline'
 import Seal from './Seal'
 import { useLang } from './lang'
+import { coverUrl } from './assets'
 
 interface Props {
   story: Story
@@ -55,7 +56,7 @@ export default function ChapterCover({ story, state, canGoBack, paused, onEnter,
   const backBtn = canGoBack && (
     <button className="reader-back" data-sfx="page" onClick={onBack} aria-label={tr('回退上一页')} title={tr('回退上一页')}>←</button>
   )
-  const photo = ch.art ? `${import.meta.env.BASE_URL}covers/${ch.art}` : undefined
+  const photo = ch.art ? coverUrl(ch.art) : undefined
 
   if (artView && photo) {
     return (

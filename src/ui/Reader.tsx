@@ -3,6 +3,7 @@ import type { Story } from '../stories/schema'
 import type { ReaderState } from '../engine/types'
 import { currentBeat } from '../engine/reader'
 import { artUrl } from './art'
+import { coverUrl } from './assets'
 import Inline from './Inline'
 import { useLang } from './lang'
 
@@ -66,11 +67,19 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, pau
   }, [state.chapter, state.beatId, reaction, artOnly])
 
   // 首次操作提示：初次进入正文出现，一翻页或 10 秒后收起，之后不再打扰
-  const [showHint, setShowHint] = useState(() => !localStorage.getItem(HINT_KEY))
+  const [showHint, setShowHint] = useState(() => {
+    try {
+      return !localStorage.getItem(HINT_KEY)
+    } catch {
+      return true
+    }
+  })
   useEffect(() => {
     if (!showHint) return
     const done = () => {
-      localStorage.setItem(HINT_KEY, '1')
+      try {
+        localStorage.setItem(HINT_KEY, '1')
+      } catch { /* 无存储时仅本次会话生效 */ }
       setShowHint(false)
     }
     const t = setTimeout(done, 10000)
@@ -118,7 +127,7 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, pau
   }, [canAdvance, artOnly, beat, onAdvance, onToggleArt, onChoose, onBack, paused])
 
   // 真实照片拍（beat.photo，档案照片+出处署名）优先于版画插画（beat.art）
-  const photoUrl = beat.photo ? `${import.meta.env.BASE_URL}covers/${beat.photo.file}` : undefined
+  const photoUrl = beat.photo ? coverUrl(beat.photo.file) : undefined
   const img = photoUrl ?? (beat.art ? artUrl(beat.art) : undefined)
   // 当前这幅是版画插画（而非档案照片）——竖屏看全图时按插画的比例整幅显示
   const isArt = !photoUrl && !!beat.art
@@ -135,7 +144,7 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, pau
       const nb = ch.beats.find((b) => b.id === to)
       if (!nb) continue
       const u = nb.photo
-        ? `${import.meta.env.BASE_URL}covers/${nb.photo.file}`
+        ? coverUrl(nb.photo.file)
         : nb.art
           ? artUrl(nb.art)
           : undefined

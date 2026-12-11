@@ -2,6 +2,7 @@ import type { Ending, Story } from '../stories/schema'
 import { useCallback, useEffect, useState } from 'react'
 import { downloadTravelPoster, generateTravelPosterDataUrl, type PosterData } from './PosterGenerator'
 import { useLang } from './lang'
+import { coverUrl } from './assets'
 
 interface Props {
   story: Story
@@ -78,7 +79,7 @@ export default function EndingCard({ story, ending, onRestart, onRecap, onGaller
       {ending.photo && (
         <div
           className="cover-photo"
-          style={{ backgroundImage: `url(${import.meta.env.BASE_URL}covers/${ending.photo.file})` }}
+          style={{ backgroundImage: `url(${coverUrl(ending.photo.file)})` }}
           aria-hidden="true"
         />
       )}

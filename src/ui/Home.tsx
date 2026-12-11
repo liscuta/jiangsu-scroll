@@ -5,6 +5,7 @@ import { loadProgress, validProgress } from '../engine/storage'
 import { getHomeEntry } from './homeState'
 import { useLang } from './lang'
 import Seal from './Seal'
+import { coverUrl } from './assets'
 
 export default function Home({ stories, onStart, onContinue, onAbout }: {
   stories: Story[]
@@ -19,7 +20,6 @@ export default function Home({ stories, onStart, onContinue, onAbout }: {
   const resumable = entry === 'resume'
   const finished = entry === 'ending'
   const written = story ? story.chapters.length : 0
-  const base = import.meta.env.BASE_URL
   return (
     <main className="home home--photo">
       <div className="home-strip" aria-hidden="true">
@@ -32,7 +32,7 @@ export default function Home({ stories, onStart, onContinue, onAbout }: {
               className={`home-slice${art ? '' : ' home-slice--void'}`}
               style={{ animationDelay: `${i * 80}ms`, '--slice': r.accent } as CSSProperties}
             >
-              {art ? <img className="home-slice-art" src={`${base}covers/${art}`} alt="" loading="lazy" /> : <div className="home-slice-art" />}
+              {art ? <img className="home-slice-art" src={coverUrl(art)} alt="" loading="lazy" /> : <div className="home-slice-art" />}
               <span className="home-slice-city">
                 <b>{tr(r.city.split(' · ')[0])}</b>
                 <i>{tr(art ? REGION_LABEL[r.region] : '待启卷')}</i>

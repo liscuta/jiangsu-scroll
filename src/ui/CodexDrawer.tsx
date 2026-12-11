@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CodexEntry } from '../stories/schema'
 import { useLang } from './lang'
+import { coverUrl, soundUrl } from './assets'
 
 const CATEGORY_LABEL: Record<CodexEntry['category'], string> = {
   craft: '技艺',
@@ -48,7 +49,6 @@ export default function CodexDrawer({ entry, onClose }: { entry: CodexEntry; onC
       setPlaying(false)
     }
   }
-  const base = import.meta.env.BASE_URL
 
   return (
     <>
@@ -64,7 +64,7 @@ export default function CodexDrawer({ entry, onClose }: { entry: CodexEntry; onC
         {entry.subtitle && <p className="drawer-sub">{tr(entry.subtitle)}</p>}
         {entry.image && (
           <figure className="drawer-photo">
-            <img src={`${base}covers/${entry.image.file}`} alt={tr(entry.title)} loading="lazy" />
+            <img src={coverUrl(entry.image.file)} alt={tr(entry.title)} loading="lazy" />
             <figcaption>
               {entry.image.url ? (
                 <a href={entry.image.url} target="_blank" rel="noopener noreferrer">{tr(entry.image.credit)}</a>
@@ -78,7 +78,7 @@ export default function CodexDrawer({ entry, onClose }: { entry: CodexEntry; onC
         {entry.highlight && <blockquote className="drawer-highlight">{tr(entry.highlight)}</blockquote>}
         {entry.audioClip && (
           <div className="drawer-audio">
-            <audio ref={audioRef} src={`${base}sound/${entry.audioClip.file}`} onEnded={() => setPlaying(false)} />
+            <audio ref={audioRef} src={soundUrl(entry.audioClip.file)} onEnded={() => setPlaying(false)} />
             <button onClick={toggleAudio}>{playing ? tr('暂停') : tr('试听')}</button>
             <span>{tr(entry.audioClip.label)} · {tr(entry.audioClip.credit)}</span>
           </div>

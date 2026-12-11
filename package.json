@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "audit": "tsx scripts/audit-assets.mts",
+    "build:single": "node scripts/build-single-html.mjs",
     "render:art": "node scripts/art-renderer/render.mjs"
   },
   "dependencies": {

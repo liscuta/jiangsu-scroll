@@ -5,3 +5,5 @@ docs/superpowers/
 .qoder*
 .npm-cache
 .DS_Store
+dist-single/
+.tmp-single-build/
