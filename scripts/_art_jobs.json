@@ -86,5 +86,85 @@
     "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
     "size": "2880x1620",
     "desc": "夜雨中的平江古戏台：飞檐翘角下悬着成串灯笼，暖光映在湿亮的台前石板与河面，雨丝斜织。"
+  },
+  {
+    "n": "ch03/b1, ch03/b2a, ch03/b2b, ch03/b3",
+    "slug": "wx-huishan",
+    "source": "scripts/art-renderer/scenes/wx-huishan.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "晨雾里的惠山祠堂巷：粉墙根下晒着一排排泥坯，作坊门板卸了一半，屋内大缸里盛着黑得发亮的惠山黑泥，案上摊着《江左风物图》，暖灯映着未完工的泥人。"
+  },
+  {
+    "n": "ch03/b4",
+    "slug": "wx-zisha",
+    "source": "scripts/art-renderer/scenes/wx-zisha.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "宜兴丁蜀镇紫砂案头：木拍与泥片围成的身筒，脂泥接上的壶嘴壶把，牛角明针压出一层暗光；架上并排紫泥、朱泥、段泥三只壶，壶口升起一缕茶烟。"
+  },
+  {
+    "n": "ch03/b5",
+    "slug": "wx-taihu",
+    "source": "scripts/art-renderer/scenes/wx-taihu.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "薄雾中的太湖鼋头渚：灰白湖面铺开，远处三山仙岛只剩几笔淡影；长春桥横跨水面，半岛悬崖上立着飞檐古亭与灯塔，前景湖岸是瘦皱透漏的太湖石与探湖古松。"
+  },
+  {
+    "n": "ch03/b6, ch03/b7a, ch03/b7b",
+    "slug": "wx-xiju",
+    "source": "scripts/art-renderer/scenes/wx-xiju.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "夜里的清名桥古运河：石拱在灯影里弯成一道月，桥下是另一半倒影；岸边茶楼亮着灯，檐下悬着成串灯笼，暖光映在湿亮的石板与水面上。"
+  },
+  {
+    "n": "ch04/b1, ch04/b6, ch04/b7",
+    "slug": "cz-canal",
+    "source": "scripts/art-renderer/scenes/cz-canal.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "冬日午后的常州古运河：河面宽了些，青果巷的旧屋夹岸，城东天宁寺塔的灰色塔影立在远处，石桥与河埠头的石栏上摊着一卷残卷。"
+  },
+  {
+    "n": "ch04/b2, ch04/b3, ch04/b4",
+    "slug": "cz-shubi",
+    "source": "scripts/art-renderer/scenes/cz-shubi.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "篦箕巷梳篦作坊案头：窗光里挂着一排半成品，宽背木梳与密齿篦箕背上雕着缠枝莲并描了金；案上摆着毛竹片、黄杨木料、牛骨与刻刀。"
+  },
+  {
+    "n": "ch04/b5a, ch04/b5b",
+    "slug": "cz-mogu",
+    "source": "scripts/art-renderer/scenes/cz-mogu.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "青果巷画室的长案：铺着半张没骨牡丹，没有一根墨线，粉与紫的花瓣层层晕开、边缘化在水里；案头搁着笔洗、颜料碟与一枝蘸饱颜色的笔。"
+  },
+  {
+    "n": "ch05/b1, ch05/b2, ch05/b6",
+    "slug": "zj-xijindu",
+    "source": "scripts/art-renderer/scenes/zj-xijindu.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "暮雾中的西津渡老街：窄街两侧青砖墙，脚下石板被磨得发亮、缝里嵌着更旧的石条；街心立着覆钵式的昭关石塔，江雾从石阶一级级漫上来，远处渡口灯火初上。"
+  },
+  {
+    "n": "ch05/b3",
+    "slug": "zj-vinegar",
+    "source": "scripts/art-renderer/scenes/zj-vinegar.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "镇江旧醋坊的院子：几十口黑釉陶缸排成方阵，每口缸上扣着一顶竹斗笠；一口缸已掀开斗笠，缸内醅层由浅入深、黄褐到黑亮，旁边靠着一把木耙。"
+  },
+  {
+    "n": "ch05/b4, ch05/b5a, ch05/b5b, ch05/b5c",
+    "slug": "zj-jinshan",
+    "source": "scripts/art-renderer/scenes/zj-jinshan.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "米氏云山笔意的金山与长江：殿宇顺山势层层叠起把整座山包住，山顶慈寿塔七层八面、层层飞檐；江面阔得没有边，云雾从山腰涌出，对岸瓜洲只剩一抹淡影。"
   }
 ]

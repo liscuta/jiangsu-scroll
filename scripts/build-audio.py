@@ -253,6 +253,189 @@ def build_page(src_name, dst_name, index):
     print(f'[sfx] {dst_name}  from {src_name} @ {t:.2f}s  len={(b - a) / SR:.3f}s  peak=-6.0dB')
 
 
+# ---------------------------------------------------------------- 第三章 BGM
+def build_bgm_ch03():
+    """第三章《梁溪紫泥》BGM：无锡名曲《二泉映月》（阿炳原作，二胡）节选，规格与 ch01/ch02.mp3 完全一致。
+
+    输入 BGM_DIR/erquan.ogg（File:二泉映月.ogg，CC BY-SA 4.0，阿炳原作 / David290 录音 / 张培坚演奏）。
+    处理：取原曲开头起音 → 在 112s–142s 之间找能量最低的乐句间隙收尾（便于循环衔接）
+    → 40Hz 高通 + 8.5kHz 低通柔化 → loudnorm 两遍线性标准化（I=-22 / TP=-2 / LRA=9）
+    → 首尾各 2.5 秒余弦淡入淡出 → 立体声 160kbps MP3。
+    """
+    src = os.path.join(BGM_DIR, 'erquan.ogg')
+    x = load(src, ch=2)
+    mono = x.mean(axis=1)
+    hop = int(0.05 * SR)
+    env = np.array([np.sqrt(np.mean(mono[i:i + hop] ** 2)) for i in range(0, len(mono) - hop, hop)])
+    db = 20 * np.log10(np.maximum(env, 1e-9))
+    t0 = 0.0
+    lo, hi = int(112 / 0.05), int(142 / 0.05)
+    win = 12  # 0.6s 窗口，避免选到单个音头
+    best, best_v = lo, 1e9
+    for i in range(lo, min(hi - win, len(db) - win)):
+        v = float(np.mean(db[i:i + win]))
+        if v < best_v:
+            best, best_v = i, v
+    t1 = (best + win // 2) * 0.05 if len(db) > hi else len(x) / SR - 0.5
+    seg = x[int(t0 * SR):int(t1 * SR)]
+
+    sos_hp = signal.butter(2, 40, 'hp', fs=SR, output='sos')
+    sos_lp = signal.butter(2, 8500, 'lp', fs=SR, output='sos')
+    seg = signal.sosfilt(sos_lp, signal.sosfilt(sos_hp, seg, axis=0), axis=0)
+
+    with tempfile.TemporaryDirectory() as td:
+        raw = os.path.join(td, 'raw.wav')
+        save_wav(raw, seg)
+        p = run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'loudnorm=I=-22:TP=-2:LRA=9:print_format=json', '-f', 'null', '-'])
+        err = p.stderr.decode('utf-8', 'ignore')
+        m = json.loads(err[err.rindex('{'):err.rindex('}') + 1])
+        measured = {
+            'measured_I': m['input_i'],
+            'measured_TP': m['input_tp'],
+            'measured_LRA': m['input_lra'],
+            'measured_thresh': m['input_thresh'],
+            'target_offset': m['target_offset'],
+        }
+        af = ('loudnorm=I=-22:TP=-2:LRA=9:linear=true:measured_I={measured_I}:measured_TP={measured_TP}:'
+              'measured_LRA={measured_LRA}:measured_thresh={measured_thresh}:offset={target_offset}').format(**measured)
+        norm = os.path.join(td, 'norm.wav')
+        run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-ar', str(SR), '-c:a', 'pcm_s24le', norm], check=True)
+        y = load(norm, ch=2)
+    y = fade(y, 2.5, 2.5)
+    peak = np.max(np.abs(y))
+    if peak > 0.98:
+        y *= 0.98 / peak
+    dst = os.path.join(OUT, 'ch03.mp3')
+    with tempfile.TemporaryDirectory() as td:
+        w = os.path.join(td, 'out.wav')
+        save_wav(w, y)
+        run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-c:a', 'libmp3lame', '-b:a', '160k', '-ar', str(SR), '-ac', '2', dst], check=True)
+    print(f'[bgm] ch03.mp3  segment {t0:.1f}s–{t1:.1f}s ({t1 - t0:.1f}s)  peak={20 * np.log10(np.max(np.abs(y))):.1f}dB  '
+          f'rms={20 * np.log10(np.sqrt(np.mean(y ** 2))):.1f}dB')
+
+
+# ---------------------------------------------------------------- 第四章 BGM
+def build_bgm_ch04():
+    """第四章《龙城篦影》BGM：广东音乐名曲《雨打芭蕉》（高胡独奏）节选，规格与 ch01/ch02/ch03.mp3 完全一致。
+
+    输入 BGM_DIR/bajiao.ogg（File:雨打芭蕉.ogg，CC BY-SA 4.0，丘鹤俦编曲 / David290 录音 / 张培坚演奏）。
+    处理：取原曲开头起音 → 在 112s–142s 之间找能量最低的乐句间隙收尾（便于循环衔接）
+    → 40Hz 高通 + 8.5kHz 低通柔化 → loudnorm 两遍线性标准化（I=-22 / TP=-2 / LRA=9）
+    → 首尾各 2.5 秒余弦淡入淡出 → 立体声 160kbps MP3。
+    """
+    src = os.path.join(BGM_DIR, 'bajiao.ogg')
+    x = load(src, ch=2)
+    mono = x.mean(axis=1)
+    hop = int(0.05 * SR)
+    env = np.array([np.sqrt(np.mean(mono[i:i + hop] ** 2)) for i in range(0, len(mono) - hop, hop)])
+    db = 20 * np.log10(np.maximum(env, 1e-9))
+    t0 = 0.0
+    lo, hi = int(112 / 0.05), int(142 / 0.05)
+    win = 12  # 0.6s 窗口，避免选到单个音头
+    best, best_v = lo, 1e9
+    for i in range(lo, min(hi - win, len(db) - win)):
+        v = float(np.mean(db[i:i + win]))
+        if v < best_v:
+            best, best_v = i, v
+    t1 = (best + win // 2) * 0.05 if len(db) > hi else len(x) / SR - 0.5
+    seg = x[int(t0 * SR):int(t1 * SR)]
+
+    sos_hp = signal.butter(2, 40, 'hp', fs=SR, output='sos')
+    sos_lp = signal.butter(2, 8500, 'lp', fs=SR, output='sos')
+    seg = signal.sosfilt(sos_lp, signal.sosfilt(sos_hp, seg, axis=0), axis=0)
+
+    with tempfile.TemporaryDirectory() as td:
+        raw = os.path.join(td, 'raw.wav')
+        save_wav(raw, seg)
+        p = run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'loudnorm=I=-22:TP=-2:LRA=9:print_format=json', '-f', 'null', '-'])
+        err = p.stderr.decode('utf-8', 'ignore')
+        m = json.loads(err[err.rindex('{'):err.rindex('}') + 1])
+        measured = {
+            'measured_I': m['input_i'],
+            'measured_TP': m['input_tp'],
+            'measured_LRA': m['input_lra'],
+            'measured_thresh': m['input_thresh'],
+            'target_offset': m['target_offset'],
+        }
+        af = ('loudnorm=I=-22:TP=-2:LRA=9:linear=true:measured_I={measured_I}:measured_TP={measured_TP}:'
+              'measured_LRA={measured_LRA}:measured_thresh={measured_thresh}:offset={target_offset}').format(**measured)
+        norm = os.path.join(td, 'norm.wav')
+        run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-ar', str(SR), '-c:a', 'pcm_s24le', norm], check=True)
+        y = load(norm, ch=2)
+    y = fade(y, 2.5, 2.5)
+    peak = np.max(np.abs(y))
+    if peak > 0.98:
+        y *= 0.98 / peak
+    dst = os.path.join(OUT, 'ch04.mp3')
+    with tempfile.TemporaryDirectory() as td:
+        w = os.path.join(td, 'out.wav')
+        save_wav(w, y)
+        run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-c:a', 'libmp3lame', '-b:a', '160k', '-ar', str(SR), '-ac', '2', dst], check=True)
+    print(f'[bgm] ch04.mp3  segment {t0:.1f}s–{t1:.1f}s ({t1 - t0:.1f}s)  peak={20 * np.log10(np.max(np.abs(y))):.1f}dB  '
+          f'rms={20 * np.log10(np.sqrt(np.mean(y ** 2))):.1f}dB')
+
+
+# ---------------------------------------------------------------- 第五章 BGM
+def build_bgm_ch05():
+    """第五章《京口云山》BGM：古琴《平沙落雁》节选，规格与 ch01–ch04.mp3 完全一致。
+
+    输入 BGM_DIR/pingsha.ogg（File:Pingsha Luoyan.ogg，CC BY 2.5，CharlieHuang 演奏，谱出《蕉庵琴谱》1868）。
+    处理：取原曲开头起音 → 在 112s–142s 之间找能量最低的乐句间隙收尾（便于循环衔接）
+    → 40Hz 高通 + 8.5kHz 低通柔化 → loudnorm 两遍线性标准化（I=-22 / TP=-2 / LRA=9）
+    → 首尾各 2.5 秒余弦淡入淡出 → 立体声 160kbps MP3。
+    """
+    src = os.path.join(BGM_DIR, 'pingsha.ogg')
+    x = load(src, ch=2)
+    mono = x.mean(axis=1)
+    hop = int(0.05 * SR)
+    env = np.array([np.sqrt(np.mean(mono[i:i + hop] ** 2)) for i in range(0, len(mono) - hop, hop)])
+    db = 20 * np.log10(np.maximum(env, 1e-9))
+    t0 = 0.0
+    lo, hi = int(112 / 0.05), int(142 / 0.05)
+    win = 12  # 0.6s 窗口，避免选到单个音头
+    best, best_v = lo, 1e9
+    for i in range(lo, min(hi - win, len(db) - win)):
+        v = float(np.mean(db[i:i + win]))
+        if v < best_v:
+            best, best_v = i, v
+    t1 = (best + win // 2) * 0.05 if len(db) > hi else len(x) / SR - 0.5
+    seg = x[int(t0 * SR):int(t1 * SR)]
+
+    sos_hp = signal.butter(2, 40, 'hp', fs=SR, output='sos')
+    sos_lp = signal.butter(2, 8500, 'lp', fs=SR, output='sos')
+    seg = signal.sosfilt(sos_lp, signal.sosfilt(sos_hp, seg, axis=0), axis=0)
+
+    with tempfile.TemporaryDirectory() as td:
+        raw = os.path.join(td, 'raw.wav')
+        save_wav(raw, seg)
+        p = run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'loudnorm=I=-22:TP=-2:LRA=9:print_format=json', '-f', 'null', '-'])
+        err = p.stderr.decode('utf-8', 'ignore')
+        m = json.loads(err[err.rindex('{'):err.rindex('}') + 1])
+        measured = {
+            'measured_I': m['input_i'],
+            'measured_TP': m['input_tp'],
+            'measured_LRA': m['input_lra'],
+            'measured_thresh': m['input_thresh'],
+            'target_offset': m['target_offset'],
+        }
+        af = ('loudnorm=I=-22:TP=-2:LRA=9:linear=true:measured_I={measured_I}:measured_TP={measured_TP}:'
+              'measured_LRA={measured_LRA}:measured_thresh={measured_thresh}:offset={target_offset}').format(**measured)
+        norm = os.path.join(td, 'norm.wav')
+        run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-ar', str(SR), '-c:a', 'pcm_s24le', norm], check=True)
+        y = load(norm, ch=2)
+    y = fade(y, 2.5, 2.5)
+    peak = np.max(np.abs(y))
+    if peak > 0.98:
+        y *= 0.98 / peak
+    dst = os.path.join(OUT, 'ch05.mp3')
+    with tempfile.TemporaryDirectory() as td:
+        w = os.path.join(td, 'out.wav')
+        save_wav(w, y)
+        run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-c:a', 'libmp3lame', '-b:a', '160k', '-ar', str(SR), '-ac', '2', dst], check=True)
+    print(f'[bgm] ch05.mp3  segment {t0:.1f}s–{t1:.1f}s ({t1 - t0:.1f}s)  peak={20 * np.log10(np.max(np.abs(y))):.1f}dB  '
+          f'rms={20 * np.log10(np.sqrt(np.mean(y ** 2))):.1f}dB')
+
+
 # ---------------------------------------------------------------- 点击声
 def build_click():
     """物理声学建模：红木轻叩 / 青玉落案。
@@ -285,14 +468,20 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     # JS_ONLY=ch02 时只重建第二章 BGM（其余素材需各自的原始下载件）
     only = os.environ.get('JS_ONLY')
-    if only != 'ch02':
+    if only not in ('ch02', 'ch03', 'ch04', 'ch05'):
         build_bgm()
         build_page('page1.ogg', 'sfx-page-1.mp3', 1)
         build_page('pages.ogg', 'sfx-page-2.mp3', 2)
         build_click()
     if only in (None, 'ch02'):
         build_bgm_ch02()
-    for f in ('ch01.mp3', 'ch02.mp3', 'sfx-page-1.mp3', 'sfx-page-2.mp3', 'sfx-click.mp3'):
+    if only in (None, 'ch03'):
+        build_bgm_ch03()
+    if only in (None, 'ch04'):
+        build_bgm_ch04()
+    if only in (None, 'ch05'):
+        build_bgm_ch05()
+    for f in ('ch01.mp3', 'ch02.mp3', 'ch03.mp3', 'ch04.mp3', 'ch05.mp3', 'sfx-page-1.mp3', 'sfx-page-2.mp3', 'sfx-click.mp3'):
         p = os.path.join(OUT, f)
         d = run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration,bit_rate:stream=codec_name,sample_rate,channels',
                  '-of', 'default=nw=1', p]).stdout.decode()
