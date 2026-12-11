@@ -46,5 +46,45 @@
     "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
     "size": "2880x1620",
     "desc": "夜里的修复案特写：一双手轻轻揭起旧裱的背纸，衬层里露出一枚无字的小纸签，窗外是雨后的梧桐。"
+  },
+  {
+    "n": "ch02/b1, ch02/b8",
+    "slug": "gs-pingjiang",
+    "source": "scripts/art-renderer/scenes/gs-pingjiang.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "烟雨平江路：白墙黛瓦夹岸的姑苏水巷，石桥横跨，细雨落在青石板与河面，远处水雾空濛。"
+  },
+  {
+    "n": "ch02/b2a, ch02/b2b, ch02/b3, ch02/b4a, ch02/b4b",
+    "slug": "gs-embroidery",
+    "source": "scripts/art-renderer/scenes/gs-embroidery.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "悬桥巷绣坊：窗光下的苏绣绷架，绷面上一幅未完工的花鸟，案头摆着劈好的细丝与绣针。"
+  },
+  {
+    "n": "ch02/b5",
+    "slug": "gs-garden",
+    "source": "scripts/art-renderer/scenes/gs-garden.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "姑苏园林：月洞门与漏窗借景，粉墙黛瓦、太湖石与芭蕉，雨意中一池碧水。"
+  },
+  {
+    "n": "ch02/b6",
+    "slug": "gs-songjin",
+    "source": "scripts/art-renderer/scenes/gs-songjin.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "姑苏双艺案头：半卷苏州宋锦与一方桃花坞梨木雕版并置，刻刀与墨刷散落，暖光斜照。"
+  },
+  {
+    "n": "ch02/b7",
+    "slug": "gs-kunqu",
+    "source": "scripts/art-renderer/scenes/gs-kunqu.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "夜雨中的平江古戏台：飞檐翘角下悬着成串灯笼，暖光映在湿亮的台前石板与河面，雨丝斜织。"
   }
 ]
