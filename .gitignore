@@ -4,3 +4,4 @@ dist
 docs/superpowers/
 .qoder*
 .npm-cache
+.DS_Store

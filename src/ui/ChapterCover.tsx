@@ -53,7 +53,7 @@ export default function ChapterCover({ story, state, canGoBack, paused, onEnter,
     else onEnter()
   }
   const backBtn = canGoBack && (
-    <button className="reader-back" onClick={onBack} aria-label={tr('回退上一页')} title={tr('回退上一页')}>←</button>
+    <button className="reader-back" data-sfx="page" onClick={onBack} aria-label={tr('回退上一页')} title={tr('回退上一页')}>←</button>
   )
   const photo = ch.art ? `${import.meta.env.BASE_URL}covers/${ch.art}` : undefined
 
@@ -79,7 +79,7 @@ export default function ChapterCover({ story, state, canGoBack, paused, onEnter,
         )}
         <h2 className="cover-title">{tr(ch.title)}</h2>
         {ch.epigraph && <Epigraph text={ch.epigraph} opened={state.codex} onCodex={onCodex} />}
-        <button className="cover-enter" onClick={onEnter}>{tr('进入本章')}</button>
+        <button className="cover-enter" data-sfx="page" onClick={onEnter}>{tr('进入本章')}</button>
         {ch.note && (
           <div className="cover-note">
             <button className="cover-note-toggle" onClick={() => setShowNote((v) => !v)}>

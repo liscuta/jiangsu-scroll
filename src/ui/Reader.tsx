@@ -187,7 +187,7 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, pau
   )
   // 触屏没有 ← 键，给一页一枚实体回退钮（览图模式只留「返回」，不叠两个返回）
   const backBtn = canGoBack && (
-    <button className="reader-back" onClick={onBack} aria-label={tr('回退上一页')} title={tr('回退上一页')}>
+    <button className="reader-back" data-sfx="page" onClick={onBack} aria-label={tr('回退上一页')} title={tr('回退上一页')}>
       ←
     </button>
   )
@@ -206,7 +206,7 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, pau
           </p>
           <Inline text={reaction.text} opened={state.codex} onCodex={onCodex} />
         </article>
-        <button className="reader-continue" onClick={onAdvance}>
+        <button className="reader-continue" data-sfx="page" onClick={onAdvance}>
           {tr('继续')} ▸
         </button>
         {viewBtn}
@@ -249,7 +249,7 @@ export default function Reader({ story, state, reaction, artOnly, canGoBack, pau
           ))}
         </div>
       ) : (
-        <button className="reader-continue" onClick={onAdvance}>
+        <button className="reader-continue" data-sfx="page" onClick={onAdvance}>
           {tr('继续')} ▸
         </button>
       )}

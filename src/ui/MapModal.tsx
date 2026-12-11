@@ -49,7 +49,7 @@ export default function MapModal({ writtenIds, visitedIds, onClose }: {
   ]
 
   return (
-    <div className="map-scrim" onClick={onClose}>
+    <div className="map-scrim" data-sfx="click" onClick={onClose}>
       <div className="map-card" role="dialog" aria-modal="true" aria-label={tr('江苏水脉图')} onClick={(e) => e.stopPropagation()}>
         <button className="drawer-close" onClick={onClose} aria-label={tr('关闭')}>✕</button>
         <h3>{tr('江苏水脉图')}</h3>

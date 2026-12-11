@@ -1,44 +1,50 @@
 [
- {
-  "n": "ch01/b1",
-  "slug": "jl-studio",
-  "prompt": "A quiet antiquarian restoration studio in Nanjing on a late-autumn morning after rain: a long wooden worktable under a tall window, a Qing-dynasty handscroll partly unrolled with the finished opening section intact and the rest torn and missing, restorer's tools (bamboo spatula, soft brushes, bone folder) neatly laid out, a young restorer seen only from behind and as hands, outside the window wet plane tree leaves drifting down onto a grey wall. Contemporary Chinese gongbi painting in the blue-green landscape tradition (新中式青绿工笔): fine ink outlines, mineral azurite blue and malachite green washes, warm ochre and pale gold accents, soft warm light, aged xuan paper texture with subtle silk sheen, elegant cinematic wide 16:9 composition, generous negative space, calm refined atmosphere. Setting is present-day Nanjing, Jiangsu: grey Ming city-wall bricks, white walls and dark tiles of Jiangnan, plane trees. All people are East Asian Chinese in tasteful modern clothing; the protagonist is seen only from behind or as hands. Absolutely no text, no letters, no Chinese characters, no seals, no signature, no watermark. No Japanese or Korean architecture or dress.",
-  "generator": "image-generator (Nano Banana)",
-  "size": "1344x756"
- },
- {
-  "n": "ch01/b3",
-  "slug": "jl-loom",
-  "prompt": "Inside a Nanjing brocade (yunjin) workshop: a huge traditional dalouji (大花楼木织机) loom filling the room, one weaver seated below at the shuttle and one assistant perched on top of the loom pulling the pattern cords, an old master craftsman watching with folded arms, a young restorer seen only from behind holding a scrap of old silk, warm light on rich gold-thread brocade rolled on the beam. Contemporary Chinese gongbi painting in the blue-green landscape tradition (新中式青绿工笔): fine ink outlines, mineral azurite blue and malachite green washes, warm ochre and pale gold accents, soft warm light, aged xuan paper texture with subtle silk sheen, elegant cinematic wide 16:9 composition, generous negative space, calm refined atmosphere. Setting is present-day Nanjing, Jiangsu: grey Ming city-wall bricks, white walls and dark tiles of Jiangnan, plane trees. All people are East Asian Chinese in tasteful modern clothing; the protagonist is seen only from behind or as hands. Absolutely no text, no letters, no Chinese characters, no seals, no signature, no watermark. No Japanese or Korean architecture or dress.",
-  "generator": "image-generator (Nano Banana)",
-  "size": "1344x756"
- },
- {
-  "n": "ch01/b5",
-  "slug": "jl-wall",
-  "prompt": "Dusk on the Ming dynasty city wall of Nanjing: massive grey bricks with faint stamped inscriptions, a crenellated rampart stretching away, plane and ginkgo trees turning gold beside the wall, a young restorer seen only from behind crouching to touch an inscribed brick, a pale crescent moon rising in a blue-green sky. Contemporary Chinese gongbi painting in the blue-green landscape tradition (新中式青绿工笔): fine ink outlines, mineral azurite blue and malachite green washes, warm ochre and pale gold accents, soft warm light, aged xuan paper texture with subtle silk sheen, elegant cinematic wide 16:9 composition, generous negative space, calm refined atmosphere. Setting is present-day Nanjing, Jiangsu: grey Ming city-wall bricks, white walls and dark tiles of Jiangnan, plane trees. All people are East Asian Chinese in tasteful modern clothing; the protagonist is seen only from behind or as hands. Absolutely no text, no letters, no Chinese characters, no seals, no signature, no watermark. No Japanese or Korean architecture or dress.",
-  "generator": "image-generator (Nano Banana)",
-  "size": "1344x756"
- },
- {
-  "n": "ch01/b6",
-  "slug": "jl-qinhuai",
-  "prompt": "Night on the Qinhuai River in Nanjing: white walls and dark tiled eaves along the bank, rows of glowing traditional paper lanterns in many colours, a painted tour boat gliding on dark water reflecting lantern light, an arched stone bridge, a young person seen only from behind on the embankment holding a small sealed letter. Contemporary Chinese gongbi painting in the blue-green landscape tradition (新中式青绿工笔): fine ink outlines, mineral azurite blue and malachite green washes, warm ochre and pale gold accents, soft warm light, aged xuan paper texture with subtle silk sheen, elegant cinematic wide 16:9 composition, generous negative space, calm refined atmosphere. Setting is present-day Nanjing, Jiangsu: grey Ming city-wall bricks, white walls and dark tiles of Jiangnan, plane trees. All people are East Asian Chinese in tasteful modern clothing; the protagonist is seen only from behind or as hands. Absolutely no text, no letters, no Chinese characters, no seals, no signature, no watermark. No Japanese or Korean architecture or dress.",
-  "generator": "image-generator (Nano Banana)",
-  "size": "1344x756"
- },
- {
-  "n": "ch01/b7",
-  "slug": "jl-gold",
-  "prompt": "A traditional Nanjing gold-leaf beating workshop: an artisan's weathered hands beating a packet of gold foil between sheets of paper with a heavy hammer on a stone block, thin sheets of pale gold leaf lifted on bamboo tweezers and glowing in warm lamplight, small tools and paper books of gold leaf on the bench, no faces needed. Contemporary Chinese gongbi painting in the blue-green landscape tradition (新中式青绿工笔): fine ink outlines, mineral azurite blue and malachite green washes, warm ochre and pale gold accents, soft warm light, aged xuan paper texture with subtle silk sheen, elegant cinematic wide 16:9 composition, generous negative space, calm refined atmosphere. Setting is present-day Nanjing, Jiangsu: grey Ming city-wall bricks, white walls and dark tiles of Jiangnan, plane trees. All people are East Asian Chinese in tasteful modern clothing; the protagonist is seen only from behind or as hands. Absolutely no text, no letters, no Chinese characters, no seals, no signature, no watermark. No Japanese or Korean architecture or dress.",
-  "generator": "image-generator (Nano Banana)",
-  "size": "1344x756"
- },
- {
-  "n": "ch01/b8",
-  "slug": "jl-note",
-  "prompt": "Close composition on the restoration table: a restorer's hands gently lifting a thin backing paper layer from the back of an old scroll and discovering a tiny folded paper slip hidden in the lining, blank and unmarked, soft lamplight at night, the unrolled scroll with its torn sections beside it, wet plane tree leaves visible through the dark window. Contemporary Chinese gongbi painting in the blue-green landscape tradition (新中式青绿工笔): fine ink outlines, mineral azurite blue and malachite green washes, warm ochre and pale gold accents, soft warm light, aged xuan paper texture with subtle silk sheen, elegant cinematic wide 16:9 composition, generous negative space, calm refined atmosphere. Setting is present-day Nanjing, Jiangsu: grey Ming city-wall bricks, white walls and dark tiles of Jiangnan, plane trees. All people are East Asian Chinese in tasteful modern clothing; the protagonist is seen only from behind or as hands. Absolutely no text, no letters, no Chinese characters, no seals, no signature, no watermark. No Japanese or Korean architecture or dress.",
-  "generator": "image-generator (Nano Banana)",
-  "size": "1344x756"
- }
+  {
+    "n": "ch01/b1, ch01/b2",
+    "slug": "jl-studio",
+    "source": "scripts/art-renderer/scenes/jl-studio.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "雨后的金陵古籍修复所：高窗下的长木案上摊开一卷残损的清代手卷，竹起子、软毛刷、骨刀排开，窗外湿梧桐叶落在灰墙上。"
+  },
+  {
+    "n": "ch01/b3, ch01/b4",
+    "slug": "jl-loom",
+    "source": "scripts/art-renderer/scenes/jl-loom.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "云锦作坊：巨大的大花楼木织机占满屋内，楼上拽花、楼下织造，暖光打在卷满金线织锦的卷轴上。"
+  },
+  {
+    "n": "ch01/b5",
+    "slug": "jl-wall",
+    "source": "scripts/art-renderer/scenes/jl-wall.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "黄昏的南京明城墙：带铭文的灰砖、雉堞向远处延伸，墙边梧桐与银杏转黄，青绿天空里升起一弯新月。"
+  },
+  {
+    "n": "ch01/b6",
+    "slug": "jl-qinhuai",
+    "source": "scripts/art-renderer/scenes/jl-qinhuai.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "秦淮河夜色：白墙黛瓦夹岸，各色纸灯连缀，画舫划过倒映灯影的暗水，岸上人只留背影、手持一封小信。"
+  },
+  {
+    "n": "ch01/b7",
+    "slug": "jl-gold",
+    "source": "scripts/art-renderer/scenes/jl-gold.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "金箔锻制案头：石砧上一叠金箔被重锤反复捶打，竹镊夹起薄如蝉翼的金页，灯光下泛起暖金微光。"
+  },
+  {
+    "n": "ch01/b8a, ch01/b8b",
+    "slug": "jl-note",
+    "source": "scripts/art-renderer/scenes/jl-note.js",
+    "renderer": "MiniMax-M4 Canvas 2D procedural renderer",
+    "size": "2880x1620",
+    "desc": "夜里的修复案特写：一双手轻轻揭起旧裱的背纸，衬层里露出一枚无字的小纸签，窗外是雨后的梧桐。"
+  }
 ]

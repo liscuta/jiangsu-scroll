@@ -17,7 +17,7 @@ import CodexDrawer from './ui/CodexDrawer'
 import MapModal from './ui/MapModal'
 import AtmosphereCanvas from './ui/AtmosphereCanvas'
 import { LangProvider, useLang } from './ui/lang'
-import { useAmbient } from './ui/sound'
+import { useAmbient, playPageTurn, playClick, preloadSfx } from './ui/sound'
 
 interface Session {
   story: Story
@@ -80,9 +80,23 @@ function Shell() {
   const story = session?.story ?? builtinStories[0]
   const chapter = session && !session.state.ended ? session.story.chapters[session.state.chapter] : undefined
   const theme = chapter?.theme
-  const ambientFile = chapter?.sound
+  // 卷首与终卷也流淌同一首江南名曲：未进章节时沿用首章曲目
+  const ambientFile = chapter?.sound ?? story.chapters[0]?.sound
   const { soundOn, toggleSound } = useAmbient(ambientFile)
   const modalOpen = codexId !== null || showMap
+
+  // 音效预热 + 点击音效事件委托：按钮与显式标记的元素统一走这里；
+  // 翻页类按钮标了 data-sfx="page"，由各自的回调触发翻书声，避免叠音
+  useEffect(() => {
+    preloadSfx()
+    const onClick = (e: MouseEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest?.('button, [data-sfx="click"]') as HTMLElement | null
+      if (!el || el.closest('[data-sfx="page"]')) return
+      playClick()
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [])
 
   // 章节主色写入根节点：@property 注册后 1.2s 平滑过渡；结局页沿用最后一章
   const lastTheme = session ? session.story.chapters[Math.min(session.state.chapter, session.story.chapters.length - 1)]?.theme : undefined
@@ -102,6 +116,7 @@ function Shell() {
   const goBack = () => {
     setHistory((h) => {
       if (!h.length) return h
+      playPageTurn()
       const prev = h[h.length - 1]
       setReaction(null)
       setSession((s) => {
@@ -118,6 +133,7 @@ function Shell() {
   // 翻阅风物笺：不入回退栈，只记已读并存档
   const onCodex = useCallback((id: string) => {
     if (!story.codex.some((c) => c.id === id)) return
+    playPageTurn() // 翻开一张风物笺
     setSession((s) => {
       if (!s) return s
       const next = openCodex(s.state, id)
@@ -155,6 +171,7 @@ function Shell() {
         stories={builtinStories}
         onAbout={() => setShowAbout(true)}
         onStart={(s) => {
+          playPageTurn()
           clearProgress(s.id)
           setHistory([])
           update(s, startStory(s))
@@ -162,6 +179,7 @@ function Shell() {
         onContinue={(s) => {
           const st = validProgress(s, loadProgress(s.id))
           if (st) {
+            playPageTurn()
             setHistory([])
             setSession({ story: s, state: st })
           }
@@ -204,7 +222,10 @@ function Shell() {
           state={state}
           canGoBack={history.length > 0}
           paused={modalOpen}
-          onEnter={() => update(sv, enterChapter(sv, state))}
+          onEnter={() => {
+            playPageTurn()
+            update(sv, enterChapter(sv, state))
+          }}
           onBack={goBack}
           onCodex={onCodex}
         />
@@ -222,6 +243,7 @@ function Shell() {
           onBack={goBack}
           onToggleArt={() => setArtOnly((v) => !v)}
           onChoose={(i) => {
+            playClick()
             const beat = sv.chapters[state.chapter].beats.find((b) => b.id === state.beatId)
             const c = beat?.choices?.[i]
             const next = choose(sv, state, i)
@@ -229,6 +251,7 @@ function Shell() {
             update(sv, next)
           }}
           onAdvance={() => {
+            playPageTurn()
             if (reaction) {
               setReaction(null)
               return

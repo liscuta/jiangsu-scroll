@@ -50,15 +50,15 @@ export default function Home({ stories, onStart, onContinue, onAbout }: {
           <p className="home-progress">{tr(`已启 ${written} / ${route.length} 卷`)}</p>
           <div className="story-actions">
             {resumable && (
-              <button className="story-primary" onClick={() => onContinue(story)}>
+              <button className="story-primary" data-sfx="page" onClick={() => onContinue(story)}>
                 {tr(`继续 · 第 ${saved!.chapter + 1} 章`)}
               </button>
             )}
             {finished && (
-              <button className="story-primary" onClick={() => onContinue(story)}>{tr('重看结局')}</button>
+              <button className="story-primary" data-sfx="page" onClick={() => onContinue(story)}>{tr('重看结局')}</button>
             )}
-            {(resumable || finished) && <button onClick={() => onStart(story)}>{tr('重新开始')}</button>}
-            {!resumable && !finished && <button className="story-primary" onClick={() => onStart(story)}>{tr('展卷')}</button>}
+            {(resumable || finished) && <button data-sfx="page" onClick={() => onStart(story)}>{tr('重新开始')}</button>}
+            {!resumable && !finished && <button className="story-primary" data-sfx="page" onClick={() => onStart(story)}>{tr('展卷')}</button>}
           </div>
         </section>
       )}

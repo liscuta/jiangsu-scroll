@@ -17,6 +17,7 @@ export default function Inline({ text, opened, onCodex }: {
           <button
             key={i}
             type="button"
+            data-sfx="page"
             className={`codex-mark${opened.includes(p.id) ? ' is-read' : ''}`}
             onClick={(e) => {
               e.stopPropagation()

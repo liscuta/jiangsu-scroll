@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#111;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body>
+<canvas id="c" width="2880" height="1620"></canvas>
+<div id="done" style="display:none">done</div>
+<script type="module">
+// 逻辑坐标 1920×1080，画布真实像素 2880×1620（1.5x 超采样）
+const W = 1920, H = 1080, SS = 1.5;
+const q = new URLSearchParams(location.search);
+const cv = document.getElementById('c');
+if (q.get('full') === '1') { cv.style.width = '2880px'; cv.style.height = '1620px'; }
+const slug = q.get('scene') || 'jl-studio';
+try {
+  const { loadScene } = await import('./scenes/index.js');
+  const scene = await loadScene(slug);
+  cv.width = W * SS; cv.height = H * SS;
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(SS, 0, 0, SS, 0, 0);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  await scene.draw(ctx, W, H);
+  window.__ART_DONE__ = true;
+  const d = document.getElementById('done'); d.textContent = 'done'; d.style.display = 'block';
+} catch (e) {
+  console.error(e);
+  window.__ART_ERROR__ = String((e && e.stack) || e);
+  window.__ART_DONE__ = true;
+}
+</script></body></html>

@@ -1,6 +1,6 @@
 # 影像与声音署名
 
-本作的实拍影像取自 Wikimedia Commons，逐张核验许可（仅用 CC0 / 公有领域 / CC BY / CC BY-SA）；AI 生成的图一律如实标注。
+本作的实拍影像取自 Wikimedia Commons，逐张核验许可（仅用 CC0 / 公有领域 / CC BY / CC BY-SA）；程序化代码渲染的画作一律如实标注为「非实拍」。
 下载与核验记录见 `scripts/_credits_log.json`，开发期工具见 `scripts/fetch_commons.py`、`scripts/commons_search.py`。
 
 ## 章封
@@ -20,16 +20,23 @@
 
 > CC BY-SA 图（`cx-yunjin.jpg`、`cx-lantern.jpg`）在 Wikimedia Commons 原图基础上仅缩放为 ≤1920 宽，未作其他改动；如需再分发，请沿用相同许可并保留署名。
 
-## AI 生成示意图（非实拍）
+## 程序化代码渲染画作（非实拍）
+
+以下 6 张 2880×1620 插画（`cx-gold.webp` 以及 `src/assets/art/jl-*.webp` 共 6 张）均由 MiniMax-M4 编写 `scripts/art-renderer/` 下的纯代码渲染生成：Canvas 2D 程序化绘制新中式青绿工笔画面，离线截图后转 WebP，**未使用任何 AI 生图模型**，也非实拍。渲染源码可复跑：`npm run render:art`。各张的 `n` / `slug` / `source` 记录见 `scripts/_art_jobs.json`。
 
 | 文件 | 内容 | 来源 |
 | --- | --- | --- |
-| `cx-gold.webp` | 金箔锻制场景。Commons 上未找到可用的南京金箔实拍，故以本作插画 `jl-gold` 作示意，风物笺内标注「AI 生成示意图（非实拍）」 | 本作插画（image-generator 生成，提示词见 `scripts/_art_jobs.json`） |
+| `cx-gold.webp` | 金箔锻制案头。Commons 上未找到可用的南京金箔实拍，故以本作插画 `jl-gold` 作示意；该文件与 `src/assets/art/jl-gold.webp` 字节一致，风物笺内标注「程序化青绿工笔代码渲染（非实拍）」 | 本作插画（MiniMax-M4 纯代码渲染，源码 `scripts/art-renderer/scenes/jl-gold.js`） |
 
-故事叙事插画（`src/assets/art/jl-*.webp`，共 6 张）同为 AI 生成，提示词与统一风格锁见 `scripts/_art_jobs.json`。
+故事叙事插画 `src/assets/art/jl-*.webp` 共 6 张（jl-studio、jl-loom、jl-wall、jl-qinhuai、jl-gold、jl-note），同为 MiniMax-M4 纯代码渲染，源码分别位于 `scripts/art-renderer/scenes/<slug>.js`，清单见 `scripts/_art_jobs.json`。
 
-## 环境声
+## 音乐与音效
+
+全站 BGM 为江南传统名曲的真人演奏录音（节选并做柔化与响度标准化）；翻书声取自公有领域真实录音；点击声为本作物理建模合成。构建脚本：`scripts/build-audio.py`（numpy + scipy + ffmpeg，可复跑）。
 
 | 文件 | 内容 | 素材来源与许可 |
 | --- | --- | --- |
-| `ch01.mp3` | 第一章环境声（秋雨为底，远风与远处市声极弱铺垫，75 秒，首尾交叉可无缝循环） | ① 雨：ezwa（pdsounds.org）· 公有领域 · https://commons.wikimedia.org/wiki/File:Rain_(1).ogg ② 风：Tvabutzku1234 · CC0 · https://commons.wikimedia.org/wiki/File:Howling_wind.ogg（低通后极弱铺底）③ 远处人声：Marble Toast · CC0 · https://commons.wikimedia.org/wiki/File:Cafe_ambiance.ogg（带通后极弱）；经 ffmpeg 混音、`loudnorm=I=-28` 标准化 |
+| `ch01.mp3` | 全站 / 首章 BGM：古琴《醉渔唱晚》节选（原曲 0–141 秒，立体声 160kbps / 44.1kHz，`loudnorm=I=-22:TP=-2:LRA=9` 两遍线性标准化，首尾各 2.5 秒淡入淡出可循环；40Hz 高通 + 8.5kHz 低通柔化，未改动旋律与演奏） | 演奏与录音：CharlieHuang · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Guqin-Zuiyu_Changwan.ogg |
+| `sfx-page-1.mp3` | 翻书声（真实翻书录音，0.35 秒，160Hz 高通去闷、6.2kHz 低通去尖，首尾平滑包络，峰值 -6dBFS） | planish（pdsounds.org）· 公有领域 · https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg |
+| `sfx-page-2.mp3` | 翻书声（真实翻书录音，取自 6.99 秒处的单页翻动，0.39 秒，处理同 `sfx-page-1.mp3`） | stephan（pdsounds.org）· 公有领域 · https://commons.wikimedia.org/wiki/File:Book_paper_pages_assorted.ogg |
+| `sfx-click.mp3` | 点击声（红木轻叩 / 青玉落案：420Hz + 980Hz 模态衰减 + 极轻带通噪声瞬态，0.11 秒） | 本作原创：MiniMax-M4 用 numpy + scipy 物理声学建模合成（`scripts/build-audio.py`），未使用任何录音或生成式模型 |

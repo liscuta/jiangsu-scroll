@@ -40,7 +40,7 @@ export const codex: CodexEntry[] = [
   },
   {
     id: 'jinbo',
-    image: { file: 'cx-gold.webp', credit: '金箔锻制场景 · AI 生成示意图（非实拍）· 本作插画' },
+    image: { file: 'cx-gold.webp', credit: '金箔锻制案头 · 程序化青绿工笔代码渲染（非实拍）· 本作插画' },
     title: '南京金箔',
     subtitle: '薄如蝉翼 · 国家级非遗',
     category: 'craft',

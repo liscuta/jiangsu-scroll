@@ -35,7 +35,7 @@ export default function CodexBook({ story, opened, onOpen, onBack }: {
   const card = (c: CodexEntry) => {
     const open = opened.includes(c.id)
     return open ? (
-      <button key={c.id} className="cb-card" onClick={() => onOpen(c.id)}>
+      <button key={c.id} className="cb-card" data-sfx="page" onClick={() => onOpen(c.id)}>
         <b>{tr(c.title)}</b>
         <span>{tr(CATEGORY_LABEL[c.category])} · {tr(c.city)}</span>
         {c.subtitle && <span>{tr(c.subtitle)}</span>}

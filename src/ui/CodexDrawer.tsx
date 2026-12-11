@@ -52,7 +52,7 @@ export default function CodexDrawer({ entry, onClose }: { entry: CodexEntry; onC
 
   return (
     <>
-      <div className="drawer-scrim" onClick={onClose} aria-hidden="true" />
+      <div className="drawer-scrim" data-sfx="click" onClick={onClose} aria-hidden="true" />
       <aside className="drawer" role="dialog" aria-modal="true" aria-label={tr(entry.title)}>
         <button ref={closeRef} className="drawer-close" onClick={onClose} aria-label={tr('关闭')}>
           ✕

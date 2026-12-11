@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "audit": "tsx scripts/audit-assets.mts"
+    "audit": "tsx scripts/audit-assets.mts",
+    "render:art": "node scripts/art-renderer/render.mjs"
   },
   "dependencies": {
     "opencc-js": "^1.4.2",
